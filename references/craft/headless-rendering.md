@@ -9,6 +9,14 @@ painted, because eyeballing the HTML is not enough.
 This doc is the runbook. Read it before you screenshot anything you
 intend to send to the user.
 
+> **Measure before compensating (Chrome 158, 2026-12).** On current
+> Chrome, scripts at page load still see `innerHeight` about 87px short,
+> but the screenshot itself is laid out and captured at the full window
+> size. Adding 87px and cropping then captures the wrong band, especially
+> for pages that centre a fixed canvas (a deck stage with `noscale`).
+> Run the diagnostic below once per host; if the bottom paints, render at
+> the exact size and skip the crop.
+
 ## The Chromium headless viewport-compensation bug
 
 **Critical** — get this wrong and your screenshots silently lose

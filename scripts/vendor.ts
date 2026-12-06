@@ -22,6 +22,8 @@
  *     design-md/                              design.md spec, examples, authored cli.md
  *     game-ui/                                gameuidatabase skill
  *     authoring/                              hand-authored, never touched here
+ *     claude-design/                          hand-adapted Claude Design guides, never touched here
+ *     README.md                               hand-written router, never touched here
  *
  * Skill-local files (not upstream) are snapshotted before the wipe and restored after:
  * craft/{headless-rendering,taste-*,...}.md and skills/{image-to-code,imagegen-frontend}/.

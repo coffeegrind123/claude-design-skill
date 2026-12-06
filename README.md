@@ -9,15 +9,34 @@ Anthropic Labs released **Claude Design** ([claude.ai/design](https://claude.ai/
 on 2026-04-17 — a vision-model-driven HTML design tool that turns a brief
 into polished visual work (slides, prototypes, mockups, landing pages,
 animations, decks, game UIs). The hosted product ships with proprietary tools
-(sandboxed iframe preview, `gen_pptx`, `fork_verifier_agent`, `invoke_skill`,
-`questions_v2`). This skill ports the same workflow on top of Claude Code's
-native tools, so the model produces the same kinds of artifacts in your
-local working directory without the hosted environment.
+(a live preview editor, its own component format, a background verifier,
+export dialogs). This skill ports the product's current design process and
+its 21 workflow guides onto Claude Code's native tools, so the model
+produces the same kinds of artifacts as plain HTML files in your working
+directory, without the hosted environment.
 
 ## What's bundled
 
-`references/` (3,600 files, about 87 MB) mirrors its upstreams' own folder
-layout, so relative links inside vendored files resolve:
+**The core** is `SKILL.md` plus `references/claude-design/`: the hosted
+product's process (ask, gather design context, show an early draft with
+assumptions, present options as labelled rounds, build, verify) and 21
+workflow guides rewritten for Claude Code: hi-fi design, options,
+wireframe, frontend design, interactive prototype, make tweakable, Claude
+API in prototypes, make a deck, make a doc, flier, HTML email, animated
+video, 3D object, maps, web research, create design system, editable and
+screenshot PPTX export, PDF export, standalone HTML, and handoff.
+`references/authoring/toolset-mapping.md` maps every hosted tool and format
+to its Claude Code equivalent.
+
+**Starter components** (device frames, deck shell, printable pages, tweaks
+panel, image slot, 3D stage, animation engine) are Anthropic's code and are
+not distributed here. If you have them, put them in `starter-components/`
+at the skill root (gitignored); `references/claude-design/starter-components.md`
+documents each one and a fallback the skill uses when the folder is absent.
+
+**The library**: `references/` (3,600 files, about 87 MB) mirrors its upstreams' own folder
+layout, so relative links inside vendored files resolve.
+`references/README.md` is the router: brief → guide, recipe, template and craft docs.
 
 - **143 workflow skills** under `references/skills/<name>/` — each a
   `SKILL.md` plus whatever scripts, references and assets it ships.
@@ -101,34 +120,33 @@ Or invoke explicitly via `/skills`.
 
 The model:
 
-1. Asks clarifying questions via `AskUserQuestion` (always, for non-trivial
-   work — confirms output format, fidelity, brand context, variation count).
-2. Plans via `TodoWrite` for multi-screen prototypes / decks / wireframe
-   sets.
-3. Reads the matching recipe from `references/skills/<name>/SKILL.md` or
-   `references/design-templates/<name>/SKILL.md`.
-4. Writes self-contained HTML to your working directory with descriptive
-   filenames (`Bikeshare Onboarding.html`, `Pitch Deck v2.html`).
-   Significant revisions become new files (`v2`, `v3`).
-5. Verifies — reads the file back, audits it against
-   `references/craft/llm-ui-smells.md`, and on non-trivial work spawns a
-   `Task` subagent for an independent review pass.
-6. Tells you the file path. You open the HTML in your browser.
+1. Asks a focused round of questions with `AskUserQuestion` (starting
+   point, aesthetic when nothing is attached, variations, priorities).
+2. Gathers design context from your codebase, design system or screenshots.
+3. Reads the guide for the kind of work (`references/claude-design/`).
+4. Writes an early draft with its assumptions and placeholders, renders it
+   so you see it in the conversation, and freezes it once you approve.
+5. Builds the design into that file (`Landing Page.html`, `Pitch Deck v2.html`),
+   presenting alternatives as labelled rounds (`1a`, `1b`, `2a`…).
+6. Verifies: console errors, a render, the LLM UI Smells audit, and a
+   `Task` reviewer on non-trivial work.
+7. Gives you the path.
 
 ## Caveats vs. the hosted Claude Design product
 
-- No sandboxed iframe preview — you open the artifact in your own browser.
-- No `gen_pptx` / `super_inline_html` / `open_for_print`. For PPTX export
-  the model shells out to `python-pptx` / `pptxgenjs` via `Bash`. For
-  self-contained single-file HTML the model inlines assets at write time.
-- No `save_screenshot` / `eval_js_user_view`. For a fixed-pixel render the
-  model follows `references/craft/headless-rendering.md` (headless Chrome /
-  Puppeteer / Playwright with the viewport-compensation + crop pipeline), or
-  asks you for a screenshot.
-- No `fork_verifier_agent` — the model spawns a regular `Task` subagent
-  for an independent review pass.
-- No `invoke_skill` recursion — the model reads
-  `references/skills/<name>/SKILL.md` directly when a sub-workflow matches.
+- No live preview pane or direct-manipulation editor: designs are plain
+  HTML you open in a browser. The model renders PNGs with headless Chrome
+  to show its work in the conversation.
+- No hosted component format: everything is self-contained HTML.
+- Exports run locally: PPTX through `python-pptx`, PDF through headless
+  Chrome, standalone HTML through a bundled inliner script, video through
+  frame capture plus `ffmpeg`.
+- No background verifier: the model checks console errors, renders, and
+  spawns a `Task` reviewer.
+- No Figma file mounts: give exported PNG/SVG or a codebase instead.
+- Nested library skills are read as references, so their frontmatter hooks
+  (tasteskill's finish gate) don't run; install that skill on its own if you
+  want the hook.
   Frontmatter hooks in nested skills (tasteskill's finish gate) don't run
   from there; install that skill on its own if you want the hook.
 - The **game-UI reference pipeline** (`references/game-ui/`) drives the
@@ -179,9 +197,11 @@ After a re-vendor:
 
 This skill bundles content adapted from these upstream sources:
 
-1. **The Claude Design master system prompt** — Anthropic Labs released
-   on 2026-04-17 with the Claude Design product. Adapted to remap proprietary
-   tool references onto Claude Code's native tools.
+1. **Claude Design** (Anthropic Labs) — the product's design process and its
+   workflow guides, rewritten in our own words for Claude Code
+   (`SKILL.md`, `references/claude-design/`). No Anthropic text or code is
+   redistributed; the starter components stay local (`starter-components/`,
+   gitignored).
 2. **Open Design** ([nexu-io/open-design][od]) — Apache 2.0 open-source
    replica of Claude Design. Most of the `references/` tree is vendored here.
 3. **design.md** ([google-labs-code/design.md][dmd]) — Apache 2.0. The

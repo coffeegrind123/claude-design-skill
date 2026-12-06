@@ -1,12 +1,14 @@
-Claude Design skill for openclaude
-==================================
+Claude Design skill
+===================
 
 This bundled skill ships content adapted from several upstream sources:
 
-1. The Claude Design master system prompt — released by Anthropic Labs
-   on 2026-04-17 with the Claude Design product (claude.ai/design).
-   Adapted to remove proprietary tool references and rewire the
-   workflow onto Claude Code's native tools.
+1. Claude Design (Anthropic Labs, claude.ai/design). SKILL.md and
+   references/claude-design/ adapt the product's design process and its
+   workflow guides to Claude Code's tools, rewritten in our own words. No
+   Anthropic prompt text or component code is redistributed. Anthropic's
+   starter components, when a user has them, live in starter-components/,
+   which is gitignored and never published.
 
 2. Open Design (https://github.com/nexu-io/open-design, Apache-2.0),
    commit de4359c6e (2026-12-03). Mirrored with upstream's folder layout:
@@ -71,8 +73,8 @@ This bundled skill ships content adapted from several upstream sources:
    references/craft/llm-ui-smells.md. The gist states no license.
 
 License: Apache 2.0 (Open Design, design.md, impeccable). The Claude
-Design master prompt is adapted under fair use for interoperability and
-rewritten to refer to Claude Code's native tools. taste-skill is used
+Design process and guides are adapted (rewritten, not copied) for
+interoperability with Claude Code's native tools. taste-skill is used
 under the MIT License (c) 2026 Leonxlnx; the copyright and permission
 notice are retained below and in references/skills/taste-skill/LICENSE.
 
