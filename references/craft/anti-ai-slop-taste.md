@@ -5,7 +5,10 @@ cardinal sins in `anti-ai-slop.md`. Read both before shipping marketing /
 landing / portfolio work.
 
 > Adapted from [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill)
-> (MIT) — `skills/taste-skill/SKILL.md` §4, §9. These are **agent and
+> (MIT), the taste-skill v1 line (mid-2026; vendored as `references/skills/taste-skill-v1/`), §4, §9. The current, dated catalog of copy tells (first and
+> second generation, with severities) is tasteskill 2.5's
+> `references/skills/taste-skill/references/copy-tells.md`, and its
+> `scripts/copy-lint.mjs` counts the countable ones. These are **agent and
 > reviewer guidance**, not wired into any linter. They extend, not
 > override, the P0/P1/P2 lists in `anti-ai-slop.md`. This is a skill-local
 > file preserved across re-vendor (see `scripts/vendor.ts`); pair it with

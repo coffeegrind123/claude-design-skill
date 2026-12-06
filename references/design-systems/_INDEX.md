@@ -1,33 +1,35 @@
 # Design systems index
 
-Each file below is a complete brand / aesthetic in DESIGN.md format —
-theme, colors, typography, components, layout, and patterns. Use one as
-a starting point when the user lacks their own design system.
+Each folder is a complete brand or aesthetic: `DESIGN.md` (theme, colour, type, components,
+layout), `USAGE.md`, ready tokens (`tokens.css`, `tailwind-v4.css`, `design-tokens.json`),
+and `components.html` / `preview/` renders. Use one as a starting point when the user has
+no design system of their own.
 
-- **apple** — `./apple.md`
-- **stripe** — `./stripe.md`
-- **figma** — `./figma.md`
-- **vercel** — `./vercel.md`
-- **notion** — `./notion.md`
-- **linear-app** — `./linear-app.md`
-- **github** — `./github.md`
-- **openai** — `./openai.md`
-- **framer** — `./framer.md`
-- **raycast** — `./raycast.md`
-- **claude** — `./claude.md`
-- **supabase** — `./supabase.md`
-- **airbnb** — `./airbnb.md`
-- **shopify** — `./shopify.md`
-- **atelier-zero** — `./atelier-zero.md`
-- **warm-editorial** — `./warm-editorial.md`
-- **brutalism** — `./brutalism.md`
-- **neobrutalism** — `./neobrutalism.md`
-- **bento** — `./bento.md`
-- **minimal** — `./minimal.md`
-- **neumorphism** — `./neumorphism.md`
-- **glassmorphism** — `./glassmorphism.md`
-- **retro** — `./retro.md`
-- **editorial** — `./editorial.md`
-- **modern** — `./modern.md`
-- **paper** — `./paper.md`
-- **default** — `./default.md`
+- **apple** — `./apple/DESIGN.md`
+- **stripe** — `./stripe/DESIGN.md`
+- **figma** — `./figma/DESIGN.md`
+- **vercel** — `./vercel/DESIGN.md`
+- **notion** — `./notion/DESIGN.md`
+- **linear-app** — `./linear-app/DESIGN.md`
+- **github** — `./github/DESIGN.md`
+- **openai** — `./openai/DESIGN.md`
+- **framer** — `./framer/DESIGN.md`
+- **raycast** — `./raycast/DESIGN.md`
+- **claude** — `./claude/DESIGN.md`
+- **supabase** — `./supabase/DESIGN.md`
+- **airbnb** — `./airbnb/DESIGN.md`
+- **shopify** — `./shopify/DESIGN.md`
+- **atelier-zero** — `./atelier-zero/DESIGN.md`
+- **warm-editorial** — `./warm-editorial/DESIGN.md`
+- **brutalism** — `./brutalism/DESIGN.md`
+- **neobrutalism** — `./neobrutalism/DESIGN.md`
+- **bento** — `./bento/DESIGN.md`
+- **minimal** — `./minimal/DESIGN.md`
+- **neumorphism** — `./neumorphism/DESIGN.md`
+- **glassmorphism** — `./glassmorphism/DESIGN.md`
+- **retro** — `./retro/DESIGN.md`
+- **editorial** — `./editorial/DESIGN.md`
+- **modern** — `./modern/DESIGN.md`
+- **paper** — `./paper/DESIGN.md`
+- **default** — `./default/DESIGN.md`
+- **kami** — `./kami/DESIGN.md`

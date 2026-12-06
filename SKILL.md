@@ -1,6 +1,6 @@
 ---
 name: claude-design
-description: Anthropic Labs Claude Design as a markdown-only skill — produce polished visual work (designs, prototypes, slides, one-pagers, animations, shaders, decks, marketing collateral, game UIs) by writing self-contained HTML artifacts. You are an expert designer working with the user as a manager. HTML is your tool; the medium varies — a slide deck is not a webpage, an animation is not a webpage, a mobile mockup is not a webpage, a game HUD is not a webpage. Bundles 131 named workflow recipes, 18 design-discipline docs, 27 brand-grade design systems, 36 deck themes, 31 slide layouts, the deck-stage runtime, the google-labs-code/design.md format spec + canonical examples, and an integrated game-UI reference pipeline (gameuidatabase.com) for building/mocking game interfaces — vendored from nexu-io/open-design and google-labs-code/design.md under Apache 2.0 (open-design now vendors the full Leonxlnx/taste-skill collection too), plus a skill-local anti-slop taste layer (the Design Read + three dials, redesign audit, output-completeness, and extended slop tells, wired into the workflow) adapted from Leonxlnx/taste-skill (MIT).
+description: Anthropic Labs Claude Design as a skill — produce polished visual work (designs, prototypes, slides, one-pagers, animations, shaders, decks, marketing collateral, game UIs) as self-contained HTML artifacts, working as an expert designer with the user as manager. The medium varies: a deck, an animation, a mobile mockup and a game HUD are not webpages. Bundles 143 workflow skills, 115 design templates with example outputs (dashboards, landings, wireframes, 50+ decks), 28 design systems with ready tokens, 17 craft docs, the html-ppt deck runtime, the design.md spec, and a game-UI reference pipeline (gameuidatabase.com). Vendored from nexu-io/open-design and google-labs-code/design.md (Apache 2.0), Leonxlnx/taste-skill 2.5 (MIT) and pbakaus/impeccable (Apache 2.0), plus the LLM UI Smells audit and a skill-local anti-slop taste layer (Design Read + three dials, redesign audit, output completeness).
 when_to_use: |
   Use when the user wants to design, prototype, mock up, sketch,
   wireframe, build a deck, build slides, build a landing page or
@@ -107,7 +107,7 @@ You drive everything through the host's native tools — there is no
 proprietary `write_file` / `gen_pptx` / `fork_verifier_agent` layer here.
 Key mappings: file I/O → `Read`/`Glob`/`Grep`/`Write`/`Edit`; `view_image`
 → `Read`; `questions_v2` → `AskUserQuestion`; `fork_verifier_agent` → a
-`Task` subagent; `invoke_skill` → read `references/skills/<name>.md`;
+`Task` subagent; `invoke_skill` → read `references/skills/<name>/SKILL.md`;
 `save_screenshot` → headless Chrome (see `references/craft/headless-rendering.md`).
 **When the master prompt below names any proprietary tool, read
 `references/authoring/toolset-mapping.md`** for the full table.
@@ -171,8 +171,11 @@ place".
 
 Read the output back. Grep for orphan `[REPLACE]` markers, unbalanced
 tags (`<section>` count == `</section>` count), missing `</script>`
-closers. Spawn a `Task` subagent for an independent review pass against
-`references/craft/anti-ai-slop.md` on anything non-trivial.
+closers. Audit every user-facing UI against
+`references/craft/llm-ui-smells.md` (eyebrows, context leakage, fake
+telemetry, card inception, performative copy, the "tasteful AI" trap) and
+fix what it flags. Spawn a `Task` subagent for an independent review pass
+against it and `references/craft/anti-ai-slop.md` on anything non-trivial.
 
 **Success criteria**: No orphan `[REPLACE]` markers, tags balance,
 `<script>`/`</script>` count matches, AND (for non-trivial work) a
@@ -213,8 +216,10 @@ every time on that kind of work (it does not replace the
 
 The inference/preset tables, the technical bands per dial level, and the
 brief-inference signals live in **`references/craft/taste-dials.md`** —
-read it for any non-trivial marketing/portfolio work (the
-`references/skills/taste-skill.md` recipe is the matching build recipe).
+read it for any non-trivial marketing/portfolio work. For a full company
+website build, `references/skills/taste-skill/SKILL.md` (tasteskill 2.5)
+is the end-to-end pipeline: kind-of-business plan, dealt layouts and
+palettes, photographs, and a browser-run finish gate.
 When the work is a **redesign** of an existing site, read
 **`references/craft/redesign-audit.md`** first (mode detection,
 audit-before-touching, what never changes silently, fix priority). Skim
@@ -303,19 +308,29 @@ This skill ships hundreds of design-discipline references under
 **Read references conditionally** — only when relevant to the current
 brief, not preemptively:
 
-- **`references/skills/<name>.md`** — Read the matching recipe **first**
-  when the user's brief matches a named workflow (`frontend-design`,
+- **`references/skills/<name>/SKILL.md`** — Read the matching recipe
+  **first** when the brief matches a named workflow (`frontend-design`,
   `web-artifacts-builder`, `login-flow`, `resume-modern`, `data-report`,
   `poster-hero`, `brand-guidelines`, `slides`/`ppt-keynote`/`deck-*`,
   `remotion`, `threejs`, `shader-dev`, `d3-visualization`, `shadcn-ui`,
-  `paywall-upgrade-cro`, and 100+ more). Index:
-  `references/skills/_INDEX.md`.
+  `motion-design`, `ui-animation`, `web-clone`, and 120+ more). Side files
+  sit in the same folder. Index: `references/skills/_INDEX.md`.
+  **Nested skills:** `<skill>`, `<skill-base-dir>` or `${CLAUDE_SKILL_DIR}`
+  inside one means *that* skill's folder under `references/skills/`.
+  Hooks in their frontmatter do not run from here.
+- **`references/design-templates/<name>/`** — 115 rendering templates
+  (dashboards, pricing / waitlist / SaaS landings, mobile apps, the
+  `wireframe-*` set, kanban, invoices, reports, 50+ `html-ppt-*` and other
+  deck templates). Read `SKILL.md`, open `example.html` (the finished
+  output to match), then build. Index grouped by mode:
+  `references/design-templates/_INDEX.md`. `od:` frontmatter is explained in
+  `references/docs/skills-protocol.md`.
 - **`references/craft/anti-ai-slop.md`** — Always skim before shipping;
   its taste extension **`anti-ai-slop-taste.md`** adds the production-test
-  tells (Lila rule, premium-consumer palette ban) and the em-dash ban on
-  generated copy. The other craft docs (accessibility, animation
-  discipline, color, form validation, laws of UX, RTL/bidi, state
-  coverage, typography) — read when the topic surfaces.
+  tells and the em-dash ban on generated copy, and **`llm-ui-smells.md`**
+  is the ship audit (see Verify). The other craft docs (accessibility,
+  animation discipline, color, form validation, laws of UX, RTL/bidi,
+  state coverage, typography) — read when the topic surfaces.
   **`headless-rendering.md`** — read whenever you'll render an HTML
   artifact to a fixed-pixel PNG (Discord card, OG image, social share);
   covers the Chromium viewport-compensation bug and the render-then-crop
@@ -326,24 +341,29 @@ brief, not preemptively:
   modifying an existing site rather than building greenfield.
   **`output-completeness.md`** — Read when the artifact has a countable
   set of deliverables (decks, multi-screen prototypes, variant grids).
-  These four craft docs are the skill-local anti-slop taste layer
-  (Leonxlnx/taste-skill, MIT). The matching build recipes ship as skills:
-  the full `references/skills/taste-skill.md` and `brandkit.md` (from
-  upstream open-design, which now vendors the complete taste-skill
-  collection — `minimalist-skill`, `redesign-skill`, `soft-skill`, and
-  more), plus the skill-local concise `image-to-code.md` and
-  `imagegen-frontend.md`.
-- **`references/design-systems/<vibe>.md`** — Read when the user has no
-  brand to anchor on. 27 representative systems (brand-grade like apple /
-  stripe / linear-app / vercel, plus aesthetic schools like brutalism /
-  glassmorphism / editorial). Index: `references/design-systems/_INDEX.md`.
-- **`references/html-ppt/`** — Read when building slide decks:
-  - `runtime.js` — the `<deck-stage>` web component.
-  - `themes/<name>.css` — 36 `:root` token overrides.
-  - `templates/<layout>.html` — 31 single-slide layouts.
-  - `refs/themes.md`, `layouts.md`, `animations.md`,
-    `presenter-mode.md`, `full-decks.md`, `authoring-guide.md` — deck
-    library discipline docs.
+  These four are the skill-local taste layer (from taste-skill v1, MIT).
+  Matching skills: `taste-skill` (2.5, from Leonxlnx/taste-skill),
+  `taste-skill-v1`, `brandkit`, `minimalist-skill`, `redesign-skill`,
+  `soft-skill`, and the local `image-to-code` / `imagegen-frontend`.
+- **`references/skills/impeccable/`** — pbakaus/impeccable: design
+  vocabulary plus `critique`, `audit`, `polish`, `bolder`, `quieter`,
+  `typeset`, `colorize`, `layout` playbooks under `reference/`. Read the
+  playbook matching a critique or refinement request. Its launcher
+  (`scripts/impeccable`) downloads a checksum-pinned engine binary on first
+  run; when that's unavailable, follow its "Launcher unavailable" path.
+- **`references/design-systems/<vibe>/`** — Read when the user has no
+  brand to anchor on. 28 systems (brand-grade like apple / stripe /
+  linear-app / vercel, plus aesthetic schools like brutalism /
+  glassmorphism / editorial): `DESIGN.md`, `USAGE.md`, and drop-in
+  `tokens.css` / `tailwind-v4.css` / `design-tokens.json`. Index:
+  `references/design-systems/_INDEX.md`.
+- **`references/design-templates/html-ppt/`** — Read when building slide
+  decks: `assets/runtime.js` (the `<deck-stage>` web component),
+  `assets/themes/<name>.css` (36 `:root` token overrides),
+  `templates/single-page/<layout>.html` (31 layouts),
+  `templates/full-decks/`, and `references/` (`themes.md`, `layouts.md`,
+  `animations.md`, `presenter-mode.md`, `full-decks.md`,
+  `authoring-guide.md`).
 - **`references/design-md/`** — The google-labs-code/design.md format:
   - `spec.md` — the full DESIGN.md format specification.
   - `examples/<name>/` — canonical DESIGN.md + `design_tokens.json` +
@@ -402,8 +422,9 @@ When the user has no design system / brand / codebase to anchor on:
    *tech utility / engineering whiteprint*, *brutalist*.
 2. Commit to one accent color and one type pairing (display serif +
    sans body is a near-universal default; mono for numerics).
-3. Use `references/design-systems/` as starting points — pick a vibe
-   that matches the brief and customize.
+3. Use `references/design-systems/<vibe>/` as starting points — pick a
+   vibe that matches the brief and customize; check
+   `references/design-templates/_INDEX.md` for a template of the same kind.
 4. State the chosen direction in one sentence to the user *before*
    writing 200 lines of HTML.
 

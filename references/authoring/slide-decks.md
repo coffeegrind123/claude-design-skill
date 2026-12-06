@@ -1,6 +1,6 @@
 # Slide decks
 
-Use `references/html-ppt/runtime.js` — a `<deck-stage>` web component
+Use `references/design-templates/html-ppt/assets/runtime.js` — a `<deck-stage>` web component
 that handles scaling, keyboard / tap navigation, slide counter overlay,
 `localStorage` slide-position persistence, and print-to-PDF. Each slide
 is a direct child `<section>` of `<deck-stage>`.
@@ -27,6 +27,6 @@ The deck shell wires up `window.postMessage({slideIndexChanged: N})`
 on init and on every change, so an external presenter mode (in another
 window, frame, or tab) can sync.
 
-See also the deck library docs under `references/html-ppt/refs/`
+See also the deck library docs under `references/design-templates/html-ppt/references/`
 (`themes.md`, `layouts.md`, `animations.md`, `presenter-mode.md`,
 `full-decks.md`, `authoring-guide.md`).

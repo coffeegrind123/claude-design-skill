@@ -5,12 +5,13 @@ dimension of professional UI craft (typography, color, motion, …). Skills
 opt into the references they need; the daemon injects only the requested
 ones into the system prompt above the active skill body.
 
-## Why a third axis next to `skills/` and `design-systems/`
+## Why a fourth axis next to skills, templates, and design systems
 
 | Axis | Scope | Example |
 |---|---|---|
-| `skills/` | Artifact shape | `saas-landing`, `dashboard`, `pricing-page` |
-| `design-systems/` | Brand visual language (the 9-section `DESIGN.md`) | `linear-app`, `apple`, `notion` |
+| `skills/` | Functional capabilities invoked while doing work | `design-brief`, `brand-extract`, `imagegen` |
+| `design-templates/` | Packaged artifact shapes | `saas-landing`, `dashboard`, `pricing-page` |
+| `design-systems/` | Brand package: prose, token contract, and optional rich resources | `linear-app`, `apple`, `notion` |
 | `craft/` | **Universal** craft knowledge — true regardless of brand | letter-spacing rules, accent-overuse caps, anti-AI-slop |
 
 `DESIGN.md` tells the agent which colors and fonts a brand uses. `craft/`
@@ -38,8 +39,9 @@ od:
     requires: [typography, typography-hierarchy, typography-hierarchy-editorial]
 ```
 
-Allowed values match the file names in this directory minus the `.md`
-extension. Unknown values are silently ignored (forward-compatible).
+Allowed shipped values match the file names in this directory minus the `.md`
+extension. The runtime skips an absent file for compatibility, but repository
+authoring does not silently accept arbitrary values.
 
 Run `pnpm lint:craft` after adding or changing `od.craft.requires`. The
 repository guard reports unresolved slugs with their manifest paths, so typos
@@ -47,16 +49,17 @@ cannot silently drop a craft section from the runtime prompt. If a slug is an
 intentional forward reference, list it in `craft/FUTURE_SECTIONS.md` until the
 matching `craft/<slug>.md` file ships.
 
-### Why silent fallback instead of fail-fast?
+### Runtime compatibility and authoring failures
 
-A skeptical reader will ask: "If a skill requests a planned-but-not-yet-vendored
-section and the corresponding file doesn't exist yet, shouldn't we warn
-the user?" We chose forward-compatibility over fail-fast: a skill
-authored today can list a planned slug and start benefiting the moment
-the matching `craft/<slug>.md` is vendored in a follow-up PR, with no
-skill edit needed. The cost of a missed reference is a missing
-paragraph in the system prompt, not a broken skill — so the loud
-failure mode is not worth the friction.
+The loader remains tolerant because externally installed or older bundles may
+reference a section that is unavailable in the current resource set. A missing
+optional paragraph must not make an otherwise usable runtime bundle fail.
+
+Checked-in content has a stronger contract: `pnpm lint:craft` and
+`pnpm guard` fail on malformed slugs and unresolved references. A deliberate
+forward reference is valid only when it is listed in
+`craft/FUTURE_SECTIONS.md`; this makes planned work explicit while preserving
+the runtime compatibility behavior.
 
 Note for skill authors arriving from older guidance: an earlier draft
 used `motion` as the future-slug placeholder. The shipped equivalent
@@ -90,26 +93,30 @@ A purely behavioral craft file (state-coverage, animation-discipline) is guidanc
 
 **Partial-stateful skills.** A skill that's mostly static but contains an embedded form, data table, or query surface should opt in. State-coverage rules apply to the stateful component, not the whole page.
 
-More sections (`icons`, `craft-details`) will be added in follow-up
-PRs as we wire the linter side.
+Planned-but-unshipped slugs are recorded in
+[`FUTURE_SECTIONS.md`](FUTURE_SECTIONS.md); do not hard-code a second future
+list here.
 
 ## Attribution
 
 Craft content is adapted from the MIT-licensed
 [refero_skill](https://github.com/referodesign/refero_skill) project
-(© Refero Design), with edits to fit Open Design's house style and link
+(© Refero Design), with edits to fit OpenDesign's house style and link
 back to OD's design tokens (`var(--accent)` etc.) instead of generic
 Tailwind hex values.
 
-## Taste layer (skill-local, adapted from Leonxlnx/taste-skill, MIT)
+## Skill-local docs (not from open-design)
 
-These docs are hand-authored, not vendored from upstream. `scripts/vendor.ts`
-preserves them across the wipe (`CRAFT_PRESERVE`) and re-appends this section:
+Preserved across re-vendors by `scripts/vendor.ts`:
 
+- `headless-rendering.md` — the Chromium render-then-crop pipeline for fixed-pixel PNGs.
 - `taste-dials.md` — the Design Read (brief inference) + the three dials
-  (`DESIGN_VARIANCE` / `MOTION_INTENSITY` / `VISUAL_DENSITY`) with inference + preset
-  tables and per-level technical bands. Wired into the root `SKILL.md` "Design
-  direction" step so it fires on landing / portfolio / marketing / redesign work.
-- `redesign-audit.md` — audit-first redesign protocol + concrete diagnose-and-fix catalog.
+  (`DESIGN_VARIANCE` / `MOTION_INTENSITY` / `VISUAL_DENSITY`). Adapted from
+  Leonxlnx/taste-skill (MIT).
+- `redesign-audit.md` — audit-first redesign protocol + diagnose-and-fix catalog.
 - `output-completeness.md` — anti-truncation / no-placeholder enforcement.
-- `anti-ai-slop-taste.md` — extended slop-tell catalog + the em-dash ban, extending `anti-ai-slop.md`.
+- `anti-ai-slop-taste.md` — extended slop-tell catalog + the em-dash ban, extending
+  `anti-ai-slop.md`.
+- `llm-ui-smells.md` — the "LLM UI Smells" audit (https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb): eight smells
+  (eyebrows, context leakage, fake telemetry, purple monoculture, card inception,
+  emoji decoration, performative copy, the "tasteful AI" trap) and a ship checklist.

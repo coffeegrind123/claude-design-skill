@@ -12,7 +12,7 @@ The site exposes **no documented/JSON API**. Everything below was reverse-engine
 
 ## Browser config that clears the challenge
 
-`start_browser(headless=false, low_memory=false)`. Headless mode and the low-memory Chrome flags (`--disable-gpu`, software WebGL, etc.) are bot-detectable and get blocked. Xvfb on `:99` provides the display for headed mode in the container.
+`start_browser(window_size="1920x1080")`; the server always launches headed (a `headless` argument is ignored). Keep `low_memory` off: its Chrome flags (`--disable-gpu`, software WebGL) are bot-detectable and get blocked. Xvfb on `:99` provides the display in a container. Check and clear the challenge with `is_cloudflare_challenge_present` / `bypass_cloudflare` (via `call_tool`).
 
 ## Endpoints
 
@@ -30,7 +30,7 @@ Query params (combine freely; all observed live):
 | `vid` | (flag) | Restrict to video/animation screens. |
 | `sort` | int | Result ordering. |
 
-The screens grid (`set=1`) is **server-rendered ~50 tiles**, then more load on scroll. See pagination below.
+The screens grid (`set=1`) renders **~50 tiles**, then more load as `<body>` scrolls. See pagination below.
 
 ### `gameData.php?id=GAMEID` — one game, ALL its screens (HTML page) — PRIMARY
 A single request returns the full page for one game with **every** screen tile inlined (no pagination needed). Each tile carries the full `data-*` model (see selectors.md), with `data-title` = that screen's **UI-element categories**. This is the cleanest, most complete path for "show me game X's UI". Game ids come from `search.php` or `index.php?set=0` game grid.
@@ -66,7 +66,7 @@ All three are fetchable with plain `curl -A '<browser UA>' -e 'https://www.gameu
 
 ## Pagination (screens grid)
 
-`index.php?set=1&...` server-renders ~50 tiles. More are appended as the user scrolls (a scroll handler fetches the next batch; the lazy `jQuery.loadScroll` plugin only lazy-loads *thumbnails* into already-present tiles). Robust approach: **scroll the browser repeatedly and re-extract tiles from the DOM** (`browse-scroll.js`) rather than reconstructing the cursor. Per-game pages (`gameData.php`) are **not** paginated — all tiles are in the one response.
+`index.php?set=1&...` server-renders ~50 tiles. More are appended as the user scrolls (a scroll handler fetches the next batch; the lazy `jQuery.loadScroll` plugin only lazy-loads *thumbnails* into already-present tiles). The scrolling element is `<body>` (the window never scrolls, so wheel/`scroll` tool input does nothing), and tiles render by script after load. Robust approach: **set `document.body.scrollTop` to the bottom repeatedly and re-extract tiles from the DOM** (`scripts/scroll-grid.js`, ~50 tiles per page; measured 2026-12-06) rather than reconstructing the cursor. Some tiles are videos: `href` is an `.mp4`, `data-thumb` a still frame. Per-game pages (`gameData.php`) are **not** paginated — all tiles are in the one response.
 
 ## Pitfalls
 

@@ -1,17 +1,18 @@
 // search.js — universal search via search.php?t=QUERY
-// Paste into mcp__browser__execute_js (browser must have cleared the Cloudflare challenge first).
-// Edit QUERY below. Returns {query, textSearch, screenTypes[], games[], filters[]}.
+// Paste into mcp__browser__execute_javascript (browser must have cleared the Cloudflare challenge first).
+// Edit QUERY below. Returns {query, textSearch, screenTypes[], games[], filters[], series[]}.
 //   textSearch  -> {url, results}            : OCR "find in screenshots"  (index.php?text=..&set=1)
 //   screenTypes -> [{name, scrn, url}]        : UI-element categories       (index.php?scrn=<typeID>)
 //   games       -> [{name, year, id, url}]    : game pages                  (gameData.php?id=N)
 //   filters     -> [{name, tag, url}]         : design-attribute filters    (index.php?tag=N)
+//   series      -> [{name, series, url}]      : a game series's games       (index.php?series=N)
 (function(){
   var QUERY = "inventory";   // <<< EDIT
 
   function get(url){var x=new XMLHttpRequest();x.open('GET',url,false);x.send(null);return {s:x.status,t:x.responseText||''};}
   var abs=function(h){return h&&h.indexOf('http')===0?h:'https://www.gameuidatabase.com/'+(h||'').replace(/^\//,'');};
   var r=get('search.php?t='+encodeURIComponent(QUERY));
-  var out={query:QUERY, status:r.s, textSearch:null, screenTypes:[], games:[], filters:[], other:[]};
+  var out={query:QUERY, status:r.s, textSearch:null, screenTypes:[], games:[], filters:[], series:[], other:[]};
   if(r.s!==200){out.error='search.php returned '+r.s+' (challenge not cleared?)';return JSON.stringify(out,null,1);}
   var d=document.createElement('div'); d.innerHTML=r.t;
   d.querySelectorAll('.search_result').forEach(function(row){
@@ -30,10 +31,12 @@
       out.screenTypes.push({name:label.replace(/SCREEN TYPE\s*$/i,'').trim(), scrn:parseInt(href.match(/scrn=(\d+)/)[1],10), url:abs(href)});
     } else if(/tag=(\d+)/.test(href)){
       out.filters.push({name:label.replace(/FILTER\s*$/i,'').trim(), tag:parseInt(href.match(/tag=(\d+)/)[1],10), url:abs(href)});
+    } else if(/series=(\d+)/.test(href)){
+      out.series.push({name:label.replace(/SERIES\s*$/i,'').trim(), series:parseInt(href.match(/series=(\d+)/)[1],10), url:abs(href)});
     } else {
       out.other.push({label:label, url:abs(href)});
     }
   });
-  out.counts={games:out.games.length, screenTypes:out.screenTypes.length, filters:out.filters.length};
+  out.counts={games:out.games.length, screenTypes:out.screenTypes.length, filters:out.filters.length, series:out.series.length};
   return JSON.stringify(out,null,1);
 })()

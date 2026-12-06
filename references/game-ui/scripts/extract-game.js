@@ -1,11 +1,13 @@
 // extract-game.js — all screens for ONE game, grouped by category section.
-// Paste into mcp__browser__execute_js (challenge cleared first). Edit GAME_ID.
+// kind='video' tiles: `full` is an .mp4 clip; `thumb` is a still frame from it (Read that,
+// or pull frames with ffmpeg). Only kind='image' `full` URLs are JPEGs.
+// Paste into mcp__browser__execute_javascript (challenge cleared first). Edit GAME_ID.
 // gameData.php?id=N returns the WHOLE game in one response (no pagination).
 // Returns {id, game, year, totalScreens, sections:[{section,id,screens:[{imageid,title,size,full,thumb,scrn}]}], flat:[...]}
 //   full  = full-res image URL (download THIS for the agent to view)
 //   title = the screen's UI-element categories (comma-separated)
-//   section = high-level group: Title and System / Modals and Text / Game States /
-//             Stats and Resources / Information & Extras / HUD and Overlays
+//   section = high-level group: Title and Settings / Modals and Text / Game States /
+//             Stats and Resources / Information & Extras / Meta-Game Features / HUD and Overlays
 (function(){
   var GAME_ID = 2403;   // <<< EDIT
 
@@ -15,7 +17,8 @@
   var doc=document.implementation.createHTMLDocument(''); doc.documentElement.innerHTML=r.t;
 
   var titleEl=doc.querySelector('title');
-  var gameName=(titleEl?titleEl.textContent:'').replace(/^Game UI Database\s*[-|]\s*/i,'').trim();
+  // <title> has been both "Game UI Database - X" and "X | Game UI Database"; strip either.
+  var gameName=(titleEl?titleEl.textContent:'').replace(/^Game UI Database\s*[-|]\s*/i,'').replace(/\s*[-|]\s*Game UI Database\s*$/i,'').trim();
   // year lives in a .font_roboto_header_lg element near the title (e.g. "2022")
   var year=null;
   doc.querySelectorAll('.font_roboto_header_lg').forEach(function(e){
@@ -46,6 +49,7 @@
         imageid:node.getAttribute('data-imageid'),
         title:titleText,
         size:node.getAttribute('data-size')||null,
+        kind:/\.(mp4|webm|mov)(\?|$)/i.test(node.getAttribute('href')||'')?'video':'image',
         full:node.getAttribute('href')||null,
         thumb:node.getAttribute('data-thumb')||null,
         scrn:node.getAttribute('data-url')||null

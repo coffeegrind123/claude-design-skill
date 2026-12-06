@@ -1,5 +1,7 @@
 // extract-grid.js — extract every screen tile currently in the page DOM.
-// Paste into mcp__browser__execute_js. Use AFTER navigating to a filtered/browse view
+// kind='video' tiles: `full` is an .mp4 clip; `thumb` is a still frame from it (Read that,
+// or pull frames with ffmpeg). Only kind='image' `full` URLs are JPEGs.
+// Paste into mcp__browser__execute_javascript. Use AFTER navigating to a filtered/browse view
 // (index.php?set=1&tag=.., ?scrn=<typeID>, ?text=.., ?hex=..) and scrolling to load tiles.
 // Handles both data-title shapes: UI-element categories (game page) OR game name+link (set=1 grid).
 // Returns {count, screens:[{imageid,title,game,gameId,size,full,thumb,scrn}]} (deduped by imageid).
@@ -21,6 +23,7 @@
     screens.push({
       imageid:id, title:title, game:game, gameId:gameId,
       size:node.getAttribute('data-size')||null,
+      kind:/\.(mp4|webm|mov)(\?|$)/i.test(node.getAttribute('href')||'')?'video':'image',
       full:node.getAttribute('href')||null,
       thumb:node.getAttribute('data-thumb')||null,
       scrn:node.getAttribute('data-url')||null

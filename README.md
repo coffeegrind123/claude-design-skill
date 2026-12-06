@@ -16,59 +16,56 @@ local working directory without the hosted environment.
 
 ## What's bundled
 
-The `references/` tree (282 files) is vendored from
-[`nexu-io/open-design`][od] and [`google-labs-code/design.md`][dmd] under
-Apache 2.0 (open-design now vendors the full [`Leonxlnx/taste-skill`][taste]
-collection too), plus an integrated game-UI reference pipeline and a
-skill-local anti-slop **taste layer** (6 files: 4 craft docs + 2 recipes)
-adapted from taste-skill under MIT:
+`references/` (3,600 files, about 87 MB) mirrors its upstreams' own folder
+layout, so relative links inside vendored files resolve:
 
-- **131 named workflow recipes** under `references/skills/` —
-  `frontend-design`, `web-artifacts-builder`, `login-flow`,
-  `resume-modern`, `data-report`, `poster-hero`, `brand-guidelines`,
-  `slides` / `ppt-keynote` / `deck-swiss-international`, `remotion`,
-  `threejs`, `shader-dev`, `d3-visualization`, `shadcn-ui`, the `gsap-*`
-  family (9), the `frame-*` animation recipes, `figma-*`,
-  `paywall-upgrade-cro`, `release-notes-one-pager`, and 90+ more.
-  External paid-API generative-media skills (`fal-*`, `venice-*`,
-  `replicate`, `minimax-*`, `imagen`, `imagegen`, `sora`, `speech`,
-  `pixelbin-media`, `nanobanana-ppt`, `gif-sticker-maker`,
-  `ai-music-album`) are excluded — they need vendor keys and don't map to
-  Claude Code's native tools. Upstream now includes the full taste-skill
-  collection (`taste-skill`, `brandkit`, `minimalist-skill`,
-  `redesign-skill`, `soft-skill`, and more); the skill-local taste layer
-  adds only the concise `image-to-code` and `imagegen-frontend` recipes
-  (distinct from the excluded upstream `imagegen`). `_INDEX.md` lists all.
-- **18 design-discipline docs** under `references/craft/` (+ a `README.md`
-  index) — `anti-ai-slop.md` (the seven cardinal sins),
-  `accessibility-baseline.md`, `animation-discipline.md`, `color.md`,
-  `form-validation.md`, `laws-of-ux.md`, `rtl-and-bidi.md`,
-  `state-coverage.md`, `typography-hierarchy.md`,
-  `typography-hierarchy-editorial.md`, `typography.md`, and
-  `headless-rendering.md` (skill-local: the Chromium render-then-crop
-  pipeline), plus the skill-local **taste layer** — `taste-dials.md`
-  (Design Read + three dials), `redesign-audit.md`,
-  `output-completeness.md`, and `anti-ai-slop-taste.md`.
-- **27 brand-grade design systems** under `references/design-systems/` —
-  `apple`, `stripe`, `figma`, `vercel`, `notion`, `linear-app`, `github`,
-  `openai`, `framer`, `raycast`, `claude`, `supabase`, `airbnb`, `shopify`,
-  `atelier-zero`, `warm-editorial`, `brutalism`, `neobrutalism`, `bento`,
-  `minimal`, `neumorphism`, `glassmorphism`, `retro`, `editorial`,
-  `modern`, `paper`, `default`. `_INDEX.md` lists all.
-- **36 deck themes** under `references/html-ppt/themes/` as `:root`
-  token-override CSS.
-- **31 single-page slide layouts** under `references/html-ppt/templates/`.
-- **`references/html-ppt/runtime.js`** — the `<deck-stage>` web component.
-- **6 html-ppt authoring docs** under `references/html-ppt/refs/`.
+- **143 workflow skills** under `references/skills/<name>/` — each a
+  `SKILL.md` plus whatever scripts, references and assets it ships.
+  From [`nexu-io/open-design`][od] (139): `frontend-design`,
+  `web-artifacts-builder`, `login-flow`, `resume-modern`, `data-report`,
+  `poster-hero`, `brand-guidelines`, `slides` / `ppt-keynote` / `deck-*`,
+  `remotion`, `threejs`, `shader-dev`, `d3-visualization`, `shadcn-ui`, the
+  `gsap-*` and `frame-*` families, `motion-design`, `ui-animation`,
+  `web-clone`, `emil-design-eng`, and more. Excluded: paid-API
+  generative-media skills (`fal-*`, `venice-*`, `replicate`, `minimax-*`,
+  `imagen`, `imagegen`, `sora`, `speech`, `pixelbin-media`,
+  `nanobanana-ppt`, `gif-sticker-maker`, `ai-music-album`) and the
+  app-internal `od-next-media-inputs`. Plus **`taste-skill`** (tasteskill
+  2.5, straight from [`Leonxlnx/taste-skill`][taste], replacing Open
+  Design's older copy), **`impeccable`** (from [`pbakaus/impeccable`][imp]),
+  and the skill-local `image-to-code` / `imagegen-frontend`.
+  `_INDEX.md` lists all with sources.
+- **115 design templates** under `references/design-templates/<name>/` —
+  Open Design's rendering catalogue in full: 50 prototypes (dashboards,
+  pricing / waitlist / SaaS landings, mobile apps, the `wireframe-*` set,
+  kanban, invoices, reports), 53 decks (incl. the `html-ppt-*` family),
+  and image / video / audio templates. Each has a `SKILL.md` and usually a
+  baked `example.html`. Includes `html-ppt` itself: the `<deck-stage>`
+  runtime, 36 themes, 31 single-page layouts, full decks, and 6 authoring
+  docs. `_INDEX.md` groups them by mode.
+- **28 design systems** under `references/design-systems/<name>/` —
+  `DESIGN.md`, `USAGE.md`, `tokens.css`, `tailwind-v4.css`,
+  `design-tokens.json`, `components.html`, `preview/`: `apple`, `stripe`,
+  `figma`, `vercel`, `notion`, `linear-app`, `github`, `openai`, `framer`,
+  `raycast`, `claude`, `supabase`, `airbnb`, `shopify`, `atelier-zero`,
+  `warm-editorial`, `brutalism`, `neobrutalism`, `bento`, `minimal`,
+  `neumorphism`, `glassmorphism`, `retro`, `editorial`, `modern`, `paper`,
+  `default`, `kami`. Machine translations of `DESIGN.md` are left out.
+- **17 craft docs** under `references/craft/` — 11 from Open Design
+  (`anti-ai-slop.md`, accessibility, animation discipline, color, form
+  validation, laws of UX, RTL/bidi, state coverage, three typography docs);
+  `llm-ui-smells.md`, the [LLM UI Smells][smells] audit; and the
+  skill-local `headless-rendering.md` plus the taste layer
+  (`taste-dials.md`, `redesign-audit.md`, `output-completeness.md`,
+  `anti-ai-slop-taste.md`, from taste-skill v1).
 - **The `google-labs-code/design.md` format** under `references/design-md/`
-  — `spec.md` (full DESIGN.md spec), 3 canonical `examples/` (DESIGN.md +
-  `design_tokens.json` + `tailwind.config.js`), and a `cli.md` cheat-sheet
-  for `npx @google/design.md` (lint / diff / export / spec).
+  — `spec.md`, 3 canonical `examples/`, and a `cli.md` cheat-sheet for
+  `npx @google/design.md`.
+- **`references/docs/skills-protocol.md`** — Open Design's `SKILL.md` /
+  `od:` frontmatter protocol, which the templates link to.
 - **Integrated game-UI pipeline** under `references/game-ui/` — the
-  `gameuidatabase` skill bundled in full (SKILL.md + endpoint/selector/tag
-  references + search/extract/fetch scripts) for grounding game-HUD /
-  inventory / menu mocks in real reference screenshots from
-  gameuidatabase.com.
+  `gameuidatabase` skill in full, for grounding game-HUD / inventory /
+  menu mocks in real reference screenshots from gameuidatabase.com.
 
 ## Install
 
@@ -108,12 +105,14 @@ The model:
    work — confirms output format, fidelity, brand context, variation count).
 2. Plans via `TodoWrite` for multi-screen prototypes / decks / wireframe
    sets.
-3. Reads the relevant workflow recipe from `references/skills/<name>.md`.
+3. Reads the matching recipe from `references/skills/<name>/SKILL.md` or
+   `references/design-templates/<name>/SKILL.md`.
 4. Writes self-contained HTML to your working directory with descriptive
    filenames (`Bikeshare Onboarding.html`, `Pitch Deck v2.html`).
    Significant revisions become new files (`v2`, `v3`).
-5. Verifies — reads file back, optionally spawns a `Task` subagent for an
-   independent review pass against `references/craft/anti-ai-slop.md`.
+5. Verifies — reads the file back, audits it against
+   `references/craft/llm-ui-smells.md`, and on non-trivial work spawns a
+   `Task` subagent for an independent review pass.
 6. Tells you the file path. You open the HTML in your browser.
 
 ## Caveats vs. the hosted Claude Design product
@@ -128,8 +127,10 @@ The model:
   asks you for a screenshot.
 - No `fork_verifier_agent` — the model spawns a regular `Task` subagent
   for an independent review pass.
-- No `invoke_skill` recursion — the model reads `references/skills/<name>.md`
-  directly when a sub-workflow matches.
+- No `invoke_skill` recursion — the model reads
+  `references/skills/<name>/SKILL.md` directly when a sub-workflow matches.
+  Frontmatter hooks in nested skills (tasteskill's finish gate) don't run
+  from there; install that skill on its own if you want the hook.
 - The **game-UI reference pipeline** (`references/game-ui/`) drives the
   Cloudflare-gated gameuidatabase.com, so it needs a real browser (the
   `browser` MCP server) plus `Xvfb` and `curl`/`wget` — included in the
@@ -138,49 +139,41 @@ The model:
 
 ## Refreshing against upstream
 
-This repo ships its own self-contained re-vendor script, `scripts/vendor.ts`
-(run with [`bun`](https://bun.sh)). It clones nothing itself — point it at
-local checkouts of the upstreams and it rebuilds `references/` atomically:
+`scripts/vendor.ts` (run with [`bun`](https://bun.sh)) clones nothing itself.
+Point it at local checkouts and it rebuilds `references/`:
 
 ```bash
-git clone --depth 1 https://github.com/nexu-io/open-design.git /tmp/open-design-ref
-git clone --depth 1 https://github.com/google-labs-code/design.md.git /tmp/design-md-ref
-bun run scripts/vendor.ts
+R=/tmp/vendor-src; mkdir -p $R && cd $R
+git clone --depth 1 https://github.com/nexu-io/open-design.git
+git clone --depth 1 https://github.com/google-labs-code/design.md.git
+git clone --depth 1 https://github.com/Leonxlnx/taste-skill.git
+git clone --depth 1 https://github.com/pbakaus/impeccable.git
+mkdir -p llm-ui-smells && gh api gists/bb865b2799d3f86d55fde62d7911afbb \
+  --jq '.files["LLM_UI_SMELLS.md"].content' > llm-ui-smells/LLM_UI_SMELLS.md
+cd - && OPEN_DESIGN_SRC=$R/open-design DESIGN_MD_SRC=$R/design.md \
+  TASTE_SKILL_SRC=$R/taste-skill IMPECCABLE_SRC=$R/impeccable \
+  UI_SMELLS_SRC=$R/llm-ui-smells bun run scripts/vendor.ts
 ```
 
-The script wipes and rebuilds `references/skills`, `craft`, `design-systems`,
-`html-ppt`, and `design-md` from those clones, **preserving** the skill-local
-`references/craft/headless-rendering.md` and the anti-slop **taste layer**
-(`craft/{taste-dials,redesign-audit,output-completeness,anti-ai-slop-taste}.md`
-and `skills/{image-to-code,imagegen-frontend}.md` — snapshotted before the
-wipe, restored after, folded into the generated `skills/_INDEX.md`, and
-re-documented in `craft/README.md`), and re-syncing `references/game-ui/`
-from `~/.claude/skills/gameuidatabase` (override paths via the `OPEN_DESIGN_SRC`,
-`DESIGN_MD_SRC`, and `GAME_UI_SRC` env vars). Curation knobs live at the top of
-the script: `SKILL_EXCLUDE` (external paid-API skills), `DESIGN_SYSTEMS`
-(the 27-system subset), and `CRAFT_PRESERVE` / `SKILLS_PRESERVE` (the
-skill-local + taste-layer files kept across the wipe).
+It wipes and rebuilds `skills/`, `design-templates/`, `design-systems/`,
+`craft/`, `docs/`, `design-md/` and `game-ui/` (from
+`~/.claude/skills/gameuidatabase`, or `GAME_UI_SRC`). Skill-local files are
+snapshotted and restored: `CRAFT_PRESERVE` (headless rendering + the taste
+layer) and `SKILLS_PRESERVE` (`image-to-code`, `imagegen-frontend`).
+`references/authoring/` is never touched. Other knobs at the top of the
+script: `SKILL_EXCLUDE`, `DESIGN_SYSTEMS`.
 
-Notes on upstream drift this script already accounts for:
+After a re-vendor:
 
-- **html-ppt moved** upstream from `skills/html-ppt/` to
-  `design-templates/html-ppt/` — `vendor.ts` reads the new path.
-- **Skill churn** — the upstream catalog is reorganized frequently; a full
-  mirror adds/drops many recipes. After a re-vendor, diff
-  `references/skills/_INDEX.md` and refresh any example skill names cited in
-  `SKILL.md` / this README so no reference dangles.
-- **Taste layer is hand-authored, not vendored.** `vendor.ts` protects the
-  four craft docs + `image-to-code`/`imagegen-frontend` across the wipe but
-  cannot regenerate them from Open Design. To refresh them against their own
-  upstream, re-derive from [`Leonxlnx/taste-skill`][taste] — per-file source
-  map in `NOTICE`. Note: upstream Open Design now vendors the full
-  taste-skill collection itself (including the complete `taste-skill` and
-  `brandkit`), so those flow through the normal vendor and are deliberately
-  **not** kept as local copies (they'd only shadow the fuller originals).
-
-For the broader (openclaude monorepo) procedure — build verification, the
-generated TS manifest, the container hot-patch, and the changelog discipline —
-see openclaude's [update protocol][protocol].
+- Run a relative-link check over `references/`; the known misses are
+  upstream's own (links into Open Design's app source and unvendored docs).
+- Diff `skills/_INDEX.md` and `design-templates/_INDEX.md` and refresh the
+  counts and example names in `SKILL.md`, this README and `NOTICE`.
+- impeccable's `${CLAUDE_SKILL_DIR}` paths are rewritten to its nested
+  folder; check new upstream skills for the same pattern.
+- The taste layer is hand-authored and cannot be regenerated. It derives
+  from taste-skill v1 (now `skills/taste-skill-v1`); tasteskill 2.5 dropped
+  the three dials.
 
 ## License & attribution
 
@@ -195,19 +188,19 @@ This skill bundles content adapted from these upstream sources:
    DESIGN.md format spec + canonical examples under `references/design-md/`.
 4. **gameuidatabase skill** — integrated in full under `references/game-ui/`
    for building/mocking game UIs from real reference screenshots.
-5. **taste-skill** ([Leonxlnx/taste-skill][taste]) — MIT-licensed
-   (© 2026 Leonxlnx) anti-slop frontend framework. The skill-local taste
-   layer (Design Read + dials, redesign audit, output completeness, the
-   extended slop tells + em-dash ban, and the concise `image-to-code` /
-   `imagegen-frontend` recipes) is adapted from it and preserved across
-   `scripts/vendor.ts`. Upstream Open Design also now vendors the full
-   taste-skill collection (incl. the complete `taste-skill` and `brandkit`),
-   which flows through the normal vendor.
+5. **taste-skill** ([Leonxlnx/taste-skill][taste]) — MIT (© 2026
+   Leonxlnx). tasteskill 2.5 is vendored in full as
+   `references/skills/taste-skill/`; the skill-local taste layer is adapted
+   from its v1 line.
+6. **impeccable** ([pbakaus/impeccable][imp]) — Apache 2.0. Vendored in full
+   as `references/skills/impeccable/` with its `LICENSE` and `NOTICE.md`.
+7. **LLM UI Smells** ([gist][smells], birep) — vendored verbatim as
+   `references/craft/llm-ui-smells.md`. The gist states no license.
 
-See `NOTICE` for full attribution and the per-file source map. Open Design
-and design.md content is Apache 2.0; the taste layer is MIT.
+See `NOTICE` for full attribution and the per-file source map.
 
 [od]: https://github.com/nexu-io/open-design
 [dmd]: https://github.com/google-labs-code/design.md
 [taste]: https://github.com/Leonxlnx/taste-skill
-[protocol]: https://github.com/coffeegrind123/openclaude/blob/main/context/claude-design-update-protocol.md
+[imp]: https://github.com/pbakaus/impeccable
+[smells]: https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb

@@ -8,7 +8,8 @@ production-critical. A partial output is a broken output. Optimize for
 completeness, not brevity.
 
 > Adapted from [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill)
-> (MIT) — `skills/full-output-enforcement/SKILL.md` and its
+> (MIT), its pre-2.5 `skills/full-output-enforcement/SKILL.md` (vendored via
+> open-design as `references/skills/output-skill/`) and its
 > `research/laziness/` findings. This is an orthogonal discipline: it
 > applies on top of whatever aesthetic / medium you're building.
 

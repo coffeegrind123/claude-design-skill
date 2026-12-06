@@ -1,5 +1,5 @@
 // inspector.js — deep data for ONE screen: UI-region annotations + colour palette + OCR text.
-// Paste into mcp__browser__execute_js. Edit IMAGE_ID (a data-imageid value).
+// Paste into mcp__browser__execute_javascript. Edit IMAGE_ID (a data-imageid value).
 // Pulls galleryscript/inspector.php?id=.. (annotations + colours) and inspector_OCR.php?id=.. (text).
 // Returns {imageid, annotations:[{label,description}], colours:[hex...], ocr:string|null}
 (function(){
@@ -24,7 +24,8 @@
       var m=(el.getAttribute('style')||el.textContent||'').match(/#([0-9a-fA-F]{6})/);
       if(m) out.colours.push('#'+m[1]);
     });
-    var hexes=insp.t.match(/#[0-9a-fA-F]{6}\b/g)||[];
+    // The fragment opens with a <style> block (e.g. the #ff3941 highlight outline); skip it.
+    var hexes=insp.t.replace(/<style[\s\S]*?<\/style>/gi,'').match(/#[0-9a-fA-F]{6}\b/g)||[];
     out.colours=[...new Set(out.colours.concat(hexes))].slice(0,24);
   } else { out.inspectorStatus=insp.s; }
 

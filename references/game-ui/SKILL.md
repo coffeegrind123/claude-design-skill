@@ -19,20 +19,30 @@ Drives **gameuidatabase.com** (Edd Coates' archive of 1,790+ games / 72,000+ UI 
 
 | Channel | What | How | Why |
 |---------|------|-----|-----|
-| **Metadata** | HTML/PHP pages (`index.php`, `gameData.php`, `search.php`, `inspector.php`) | **Browser only** (`mcp__browser__*`) | Behind a Cloudflare *managed challenge* — plain `curl`/WebFetch get HTTP 403. A real headed browser clears it once per session. |
+| **Metadata** | HTML/PHP pages (`index.php`, `gameData.php`, `search.php`, `inspector.php`) | **Browser only** (`mcp__browser__*`, see the `browser-automation` skill) | Behind a Cloudflare *managed challenge* — plain `curl`/WebFetch get HTTP 403. A real headed browser clears it once per session. |
 | **Images** | full-res screenshots under `/uploads/**.jpg` | **plain `curl`/`wget`** (browser UA, no cookies) | Static image assets are **NOT** challenged. `curl` is fast and parallel; never round-trip images through the browser. |
 
 So: **discover with the browser → parse tiles to get full-res `href` URLs → `curl` the images to disk → `Read` them to feed the UI to the agent / user.** Never `curl` an HTML page; never `Read`-via-browser a static image.
 
 ## Setup (once per session)
 
+The browser is the `browser` MCP server (zendriver-mcp-next). Only its core tools are listed;
+the rest (`get_page_info`, `wait`, `wait_for_network`, the Cloudflare tools) are called through
+`mcp__browser__call_tool(name=..., arguments={...})` or as steps of `mcp__browser__batch`.
+
 ```bash
-# 1. Xvfb (headed mode is mandatory — headless gets Cloudflare-blocked)
+# The server always launches headed, so it needs an X display.
 pgrep -x Xvfb >/dev/null || Xvfb :99 -screen 0 1920x1080x24 >/dev/null 2>&1 &
 ```
-Then start the browser **without** low-memory flags (stealth — those flags are bot-detectable):
-`mcp__browser__start_browser(headless=false, low_memory=false)`.
-Then `mcp__browser__navigate("https://www.gameuidatabase.com/index.php")` and `mcp__browser__wait(4)` to let the challenge clear. Confirm with `get_page_info` — title should be the site name, **not** "Just a moment...". If still challenged, `wait` a few more seconds and re-check; do not retry-navigate in a tight loop.
+1. `mcp__browser__start_browser(window_size="1920x1080")`. Leave `low_memory` off: its
+   `--disable-gpu` / software-WebGL flags are a bot signal Cloudflare reacts to.
+2. `mcp__browser__navigate("https://www.gameuidatabase.com/index.php")`. It waits for the page
+   to settle; don't add a wait after it.
+3. `call_tool("is_cloudflare_challenge_present", {"timeout": 5})`. A headed browser usually
+   passes with no interaction; if `present` is true, `call_tool("bypass_cloudflare",
+   {"timeout": 30})`. Confirm with `call_tool("get_page_info")`: the title is the site name,
+   not "Just a moment...". On `challenge_unsolved`, `screenshot()` before anything else and
+   follow the browser-automation skill's Cloudflare notes; never re-navigate in a loop.
 
 All downloads go to `/tmp/guidb/<slug>/`. Output dir is yours to name per request.
 
@@ -54,19 +64,22 @@ In every workflow the end is the same: **collect full-res image URLs → `fetch-
 
 ## Scripts
 
-`.js` scripts are pasted into `mcp__browser__execute_js` (each is a self-contained IIFE that returns `JSON.stringify(...)`; edit the `CONFIG` line at the top first). The `.sh` script runs in Bash. See [references/scripts.md](references/scripts.md) for the full table; quick reference:
+`.js` scripts are pasted as the `script` argument of `mcp__browser__execute_javascript` (each is a self-contained IIFE that returns `JSON.stringify(...)`; edit the `CONFIG` line at the top first). They use synchronous XHR, so the default 20 s `timeout` is plenty except for `extract-game.js` on very large games (pass `timeout=60`). The `.sh` script runs in Bash. See [references/scripts.md](references/scripts.md) for the full table; quick reference:
 
 | Script | Channel | Purpose |
 |--------|---------|---------|
-| `scripts/search.js` | browser | `search.php?t=Q` → `{games, screenTypes, textSearch}` structured results |
+| `scripts/search.js` | browser | `search.php?t=Q` → `{games, screenTypes, filters, series, textSearch}` structured results |
 | `scripts/extract-game.js` | browser | `gameData.php?id=N` → every screen, **grouped into the game's category sections** (Title and Settings, Game States, Stats and Resources, Information & Extras, HUD and Overlays, Modals and Text…) + game meta |
-| `scripts/extract-grid.js` | browser | parse the **current** page's grid → screen tiles JSON (after navigate/filter/scroll) |
+| `scripts/scroll-grid.js` | browser | load more tiles on a screens grid (~50 per page) |
+| `scripts/extract-grid.js` | browser | parse the **current** page's grid → screen tiles JSON (after navigate/filter/`scroll-grid.js`) |
 | `scripts/inspector.js` | browser | `inspector.php?id=IMAGEID` → UI-region annotations + colour palette |
 | `scripts/fetch-images.sh` | bash | `curl` a list of full-res URLs → `/tmp/guidb/<dir>/` for `Read` |
 
-### Paging the screens grid (`set=1` / `scrn=` / `text=` / `hex=` views)
-These views server-render ~50 tiles then load more on scroll. To collect more than the first page, loop in the agent:
-`mcp__browser__scroll(direction="down", amount=6000)` → `mcp__browser__wait(2)` → repeat N times → then run `extract-grid.js` once (it reads the whole accumulated DOM, deduped). ~1 scroll ≈ +350 tiles. Per-game pages (`gameData.php`) need **no** scrolling — `extract-game.js` gets everything in one shot.
+### Paging the screens grid (`set=1` / `scrn=` / `text=` / `hex=` / `tag=` views)
+These views render ~50 tiles by script after the page loads, then append ~50 more each time the grid is scrolled to the bottom. The site scrolls `<body>`, not the window, so the `scroll` tool does nothing here. Run `scripts/scroll-grid.js` (set `PAGES`, pass `timeout=110`): it waits for the first tiles, pages, and returns `{before, after, done}`. Then run `extract-grid.js` once (it reads the whole accumulated DOM, deduped). Per-game pages (`gameData.php`) need **no** paging: `extract-game.js` gets everything in one shot.
+
+### Video tiles
+Some screens are short clips. Their tiles have `kind: "video"` and a `full` URL ending in `.mp4`; their `thumb` is a still frame from the clip. Download `thumb` for those (or pull frames from the `.mp4` with `ffmpeg` when it's installed); only `kind: "image"` `full` URLs are JPEGs you can `Read`.
 
 ## Workflow A — one game's UI screens (the common case)
 
@@ -81,19 +94,19 @@ These views server-render ~50 tiles then load more on scroll. To collect more th
 ## Workflow B — a UI element across many games
 
 1. `scripts/search.js` with the element term (e.g. `inventory`, `skill tree`, `pause menu`). The results include **SCREEN TYPE** entries → `index.php?scrn=<typeID>` (e.g. Inventory = 100). Pick the best-matching type.
-2. `navigate` to `https://www.gameuidatabase.com/index.php?scrn=<typeID>` → `wait(3)`.
-3. scroll the grid a few times (see "Paging the screens grid" above), then `extract-grid.js` to accumulate tiles across pages.
+2. `navigate` to `https://www.gameuidatabase.com/index.php?scrn=<typeID>` (it settles on its own).
+3. `scroll-grid.js` for more than the first ~50 tiles (see "Paging the screens grid" above), then `extract-grid.js`.
 4. Choose a spread of examples (vary games/art-styles), then `fetch-images.sh` → `Read`.
 
 ## Workflow C — by genre / theme / art-style / layout
 
 1. Look up tag id(s) in [references/tags.md](references/tags.md) (e.g. Horror = 64, Pixel = 103, Radial Menu = 130). **Tags combine** for AND-filtering: `index.php?set=1&tag=64&tag=234`.
-2. `navigate` to the filtered screens URL (`set=1` = screens grid) → `wait(3)` → scroll to page (see "Paging the screens grid") → `extract-grid.js` → `fetch-images.sh` → `Read`.
+2. `navigate` to the filtered screens URL (`set=1` = screens grid) → `scroll-grid.js` (see "Paging the screens grid") → `extract-grid.js` → `fetch-images.sh` → `Read`.
    - Add `&plat=N` to constrain platform (1 PC&Console, 2 Mobile&Tablet, 3 Retro Handheld, 4 VR, 5 Playdate).
 
 ## Workflow D — find screens by on-screen text (OCR)
 
-`navigate` to `https://www.gameuidatabase.com/index.php?text=<urlencoded>&set=1` → `wait(3)` → scroll to page (see "Paging the screens grid") → `extract-grid.js` → `fetch-images.sh` → `Read`. (The site OCRs every screenshot; this searches that text — great for finding specific labels/strings in real UIs.)
+`navigate` to `https://www.gameuidatabase.com/index.php?text=<urlencoded>&set=1` → `scroll-grid.js` (see "Paging the screens grid") → `extract-grid.js` → `fetch-images.sh` → `Read`. (The site OCRs every screenshot; this searches that text — great for finding specific labels/strings in real UIs.)
 
 ## Workflow E — universal search
 
@@ -103,7 +116,7 @@ These views server-render ~50 tiles then load more on scroll. To collect more th
 
 - **Lead with images.** This skill exists to put real UI screenshots in front of the agent/user. Download and `Read` them — don't just hand back URLs or describe from memory.
 - **Browser for HTML, curl for images.** Never `curl` `index.php`/`gameData.php` (403). Never pull `/uploads/` images through the browser when `curl` works.
-- **Headed + stealth.** `start_browser(headless=false, low_memory=false)`. Headless or low-memory flags get Cloudflare-blocked.
+- **Stealth.** The server is always headed; keep `low_memory` off (its flags get Cloudflare-blocked).
 - **Download full-res, not thumbs.** Use the tile `href` (full image), not `data-thumb`, when feeding the agent — thumbnails are too small to read UI detail. Use thumbs only for quick wide surveys.
 - **Respect the source.** robots.txt allows browsing (`Content-Signal: ai-train=no`): use these images as **on-screen reference for design analysis**, do not present them as training data or republish in bulk. Always credit Game UI Database (Edd Coates) when surfacing images to the user.
 - **Don't re-fetch.** Cache to `/tmp/guidb/`; re-`Read` from disk rather than re-downloading.
@@ -117,5 +130,6 @@ See [references/api-map.md](references/api-map.md) for the full list. The ones t
 - `scrn=` is **overloaded**: a small id (e.g. `scrn=100`) is a *screen-type filter*; a large id (e.g. `scrn=100623`) is a *single-image permalink*. Use the value `search.js` hands you.
 - `data-title` means different things per view: on `gameData.php` it's the **UI-element categories** of that screen; on the `set=1` screens grid it's the **game name + link**. `extract-game.js` and `extract-grid.js` handle each correctly.
 - `inspector_OCR.php` 404s for screens with no OCR layer — that's normal, not an error.
-- The screens grid is server-rendered 50 at a time then infinite-scrolls; one fetch of the HTML only has ~50 tiles. Scroll the grid then `extract-grid.js` to get the rest.
+- The screens grid renders 50 tiles at a time and grows as `<body>` is scrolled; the window never scrolls. Use `scroll-grid.js`, then `extract-grid.js`.
+- Video tiles (`kind: "video"`) link an `.mp4`; download their `thumb` instead.
 - Cloudflare clearance is bound to this container's IP + the browser's UA; you cannot reuse it from `curl` for HTML. (Doesn't matter — images don't need it.)

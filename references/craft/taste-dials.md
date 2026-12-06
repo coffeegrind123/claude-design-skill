@@ -8,7 +8,9 @@ the brief. This doc is the fix: a one-line **Design Read**, then three
 numeric **dials** that gate every layout, motion, and density decision.
 
 > Adapted from [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill)
-> (MIT) — `skills/taste-skill/SKILL.md` §0, §1, §7. Framework-agnostic:
+> (MIT), the taste-skill v1 line (mid-2026; vendored as `references/skills/taste-skill-v1/`), §0, §1, §7. Upstream's tasteskill 2.5 (`references/skills/taste-skill/`)
+> dropped the dials for a kind-of-business pipeline; the dials remain this
+> skill's own direction step. Framework-agnostic:
 > the dials drive plain HTML/CSS artifacts, decks, and React prototypes
 > alike, not just Next.js.
 
@@ -153,8 +155,8 @@ path. Animate `transform` / `opacity` only.
 1. Read the brief → six signals.
 2. State the one-line Design Read.
 3. Set `DESIGN_VARIANCE` / `MOTION_INTENSITY` / `VISUAL_DENSITY`.
-4. Pick the aesthetic vehicle — a `design-systems/<vibe>.md`, the
-   `references/skills/taste-skill.md` recipe, or a real design-system
+4. Pick the aesthetic vehicle — a `design-systems/<vibe>/DESIGN.md`, the
+   `references/skills/taste-skill/SKILL.md` recipe, or a real design-system
    package when the brief maps to one (Material 3, Carbon, Polaris,
    GOV.UK, Radix, shadcn/ui). One system per project — don't import
    tokens then override 90% of them.

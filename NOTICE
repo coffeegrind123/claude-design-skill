@@ -8,85 +8,75 @@ This bundled skill ships content adapted from several upstream sources:
    Adapted to remove proprietary tool references and rewire the
    workflow onto Claude Code's native tools.
 
-2. Open Design (https://github.com/nexu-io/open-design) — an Apache-2.0
-   open-source replica of Claude Design. We vendor:
+2. Open Design (https://github.com/nexu-io/open-design, Apache-2.0),
+   commit de4359c6e (2026-12-03). Mirrored with upstream's folder layout:
 
-   - The skills/<name>/SKILL.md prompt bodies as references/skills/*.md
-     (111 named workflows: frontend-design, web-artifacts-builder,
-     login-flow, resume-modern, data-report, poster-hero,
-     brand-guidelines, the deck-* / slides / ppt-keynote family,
-     remotion, threejs, shader-dev, d3-visualization, shadcn-ui, the
-     gsap-* and frame-* families, figma-*, and many more). External
-     paid-API generative-media skills (fal-*, venice-*, replicate,
-     minimax-*, imagen, imagegen, sora, speech, pixelbin-media,
-     nanobanana-ppt, gif-sticker-maker, ai-music-album) are excluded.
+   - skills/<name>/ in full (SKILL.md + scripts, references, assets) as
+     references/skills/<name>/: 139 skills. Excluded: paid-API
+     generative-media skills (fal-*, venice-*, replicate, minimax-*,
+     imagen, imagegen, sora, speech, pixelbin-media, nanobanana-ppt,
+     gif-sticker-maker, ai-music-album), the app-internal
+     od-next-media-inputs, and Open Design's older copy of taste-skill
+     (replaced by source 5). Some skills carry their own LICENSE file,
+     kept beside them.
+   - design-templates/ in full as references/design-templates/: 115
+     templates, including html-ppt (runtime.js, 36 themes, 31 single-page
+     layouts, full decks, authoring references).
+   - design-systems/<name>/ for a curated 28, without the machine
+     translations of DESIGN.md, as references/design-systems/<name>/.
+   - craft/*.md as references/craft/ (11 docs + README + FUTURE_SECTIONS).
+   - docs/skills-protocol.md as references/docs/skills-protocol.md.
 
-   - The craft/*.md design-discipline guidelines as references/craft/*.md
-     (12 docs: anti-ai-slop, accessibility-baseline, animation-discipline,
-     color, form-validation, laws-of-ux, rtl-and-bidi, state-coverage,
-     typography-hierarchy, typography-hierarchy-editorial, typography).
-
-   - A representative subset of design-systems/<name>/DESIGN.md files
-     as references/design-systems/*.md (27 brand systems).
-
-   - The design-templates/html-ppt/assets/themes/*.css theme overrides,
-     design-templates/html-ppt/templates/single-page/*.html slide
-     templates, and design-templates/html-ppt/references/*.md authoring
-     docs as references/html-ppt/themes|templates|refs/*, plus
-     design-templates/html-ppt/assets/runtime.js.
-
-3. design.md (https://github.com/google-labs-code/design.md) — Apache-2.0.
-   We vendor docs/spec.md and the canonical examples/ (atmospheric-glass,
-   paws-and-paths, totality-festival) as references/design-md/, plus a
-   hand-authored cli.md cheat-sheet for the `npx @google/design.md` CLI.
+3. design.md (https://github.com/google-labs-code/design.md, Apache-2.0),
+   commit db977b3c1 (2026-11-17). docs/spec.md and examples/
+   (atmospheric-glass, paws-and-paths, totality-festival) as
+   references/design-md/, plus a hand-authored cli.md.
 
 4. gameuidatabase skill (coffeegrind123/claude-sbox-setup ecosystem) —
    integrated in full as references/game-ui/ for building and mocking
    game UIs. Drives gameuidatabase.com (Edd Coates' archive); the site
    itself is third-party and not redistributed here.
 
-5. taste-skill (https://github.com/Leonxlnx/taste-skill) — an MIT-licensed
-   (© 2026 Leonxlnx) anti-slop frontend framework. We adapt (not verbatim
-   vendor — rewritten to this skill's HTML-artifact workflow and house
-   style) an anti-slop TASTE LAYER. These files are skill-local, NOT
-   produced by scripts/vendor.ts from Open Design; the script snapshots
-   them before its wipe and restores them after, and folds the recipes
-   into the generated references/skills/_INDEX.md:
+5. taste-skill (https://github.com/Leonxlnx/taste-skill, MIT, (c) 2026
+   Leonxlnx), commit 952435f63 (2026-11-27). skills/taste-skill/
+   (tasteskill 2.5.1) vendored in full as references/skills/taste-skill/
+   with the repository LICENSE beside it.
 
-   - references/craft/taste-dials.md — the Design Read (brief inference),
-     the three dials (DESIGN_VARIANCE / MOTION_INTENSITY / VISUAL_DENSITY),
-     and anti-default discipline (taste-skill SKILL.md §0, §1, §7).
-   - references/craft/redesign-audit.md — audit-first redesign protocol +
-     concrete fix catalog (taste-skill redesign skill + §11).
+   The skill-local TASTE LAYER is adapted (rewritten, not verbatim) from
+   the taste-skill v1 line, which Open Design still ships as
+   references/skills/taste-skill-v1/. scripts/vendor.ts preserves these
+   files across its wipe:
+
+   - references/craft/taste-dials.md — the Design Read, the three dials
+     (DESIGN_VARIANCE / MOTION_INTENSITY / VISUAL_DENSITY), and
+     anti-default discipline (taste-skill v1 SKILL.md §0, §1, §7).
+   - references/craft/redesign-audit.md — audit-first redesign protocol
+     + fix catalog (v1 redesign-existing-projects + §11).
    - references/craft/output-completeness.md — anti-truncation enforcement
-     + its laziness-research basis (taste-skill full-output-enforcement).
-   - references/craft/anti-ai-slop-taste.md — the extended slop-tell
-     catalog and the em-dash ban (taste-skill §4, §9).
-   - references/skills/image-to-code.md and imagegen-frontend.md — concise
-     image-direction recipes (from taste-skill image-to-code and
+     (v1 full-output-enforcement + its laziness research).
+   - references/craft/anti-ai-slop-taste.md — extended slop tells and the
+     em-dash ban (v1 §4, §9).
+   - references/skills/image-to-code/ and imagegen-frontend/ — concise
+     image-direction recipes (from v1 image-to-code and
      imagegen-frontend-web|mobile).
 
-   Note: upstream Open Design now vendors the FULL taste-skill collection
-   itself (taste-skill, brandkit, minimalist-skill, brutalist-skill,
-   soft-skill, redesign-skill, output-skill, image-to-code-skill,
-   imagegen-frontend-web|mobile, stitch-skill, and more). We therefore do
-   NOT keep local copies of taste-skill.md or brandkit.md — the fuller
-   upstream versions flow through unchanged. The skill-local recipes above
-   are distinct, differently-named concise variants; imagegen-frontend.md
-   is also distinct from the Open Design skill named "imagegen", which is
-   excluded from the upstream vendor (see the exclusion set in vendor.ts).
+6. impeccable (https://github.com/pbakaus/impeccable, Apache-2.0),
+   commit 2c8eadfe1 (2026-12-05). plugin/skills/impeccable/ (v4.13.1)
+   vendored in full as references/skills/impeccable/ with its LICENSE and
+   NOTICE.md (which credits ehmo/platform-design-skills, MIT). Its
+   ${CLAUDE_SKILL_DIR} paths are rewritten to the nested folder.
 
-License: Apache 2.0 (Open Design and design.md). The Claude Design master
-prompt is adapted under fair use for interoperability and rewritten to
-refer to Claude Code's native tools. The taste layer (source 5) is used
-under the MIT License (© 2026 Leonxlnx); the copyright and permission
-notice are retained below.
+7. LLM UI Smells (https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb,
+   revision 3a763f1c, 2026-11-13) — vendored verbatim as
+   references/craft/llm-ui-smells.md. The gist states no license.
 
-Vendor sources: https://github.com/nexu-io/open-design and
-https://github.com/google-labs-code/design.md
-Taste-layer source: https://github.com/Leonxlnx/taste-skill
-Last re-vendored with scripts/vendor.ts (standalone re-vendor script,
-which preserves the taste layer across the wipe).
+License: Apache 2.0 (Open Design, design.md, impeccable). The Claude
+Design master prompt is adapted under fair use for interoperability and
+rewritten to refer to Claude Code's native tools. taste-skill is used
+under the MIT License (c) 2026 Leonxlnx; the copyright and permission
+notice are retained below and in references/skills/taste-skill/LICENSE.
+
+Last re-vendored 2026-12-06 with scripts/vendor.ts.
 
 ============================================================================
 

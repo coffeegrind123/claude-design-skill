@@ -7,8 +7,10 @@ already ranks — so the rule is **audit first, preserve deliberately,
 change in priority order**, never rewrite from scratch.
 
 > Adapted from [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill)
-> (MIT) — `skills/redesign-existing-projects/SKILL.md` and
-> `skills/taste-skill/SKILL.md` §11. Works with any stack: Tailwind,
+> (MIT), its pre-2.5 `skills/redesign-existing-projects/SKILL.md` (vendored via
+> open-design as `references/skills/redesign-skill/`) and
+> the taste-skill v1 line (mid-2026; vendored as `references/skills/taste-skill-v1/`), §11. For a scored critique / audit pass see also
+> `references/skills/impeccable/reference/audit.md`. Works with any stack: Tailwind,
 > vanilla CSS, styled-components, or the self-contained HTML this skill
 > ships.
 
