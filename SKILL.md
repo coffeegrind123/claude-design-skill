@@ -44,6 +44,14 @@ mobile mockup is not a webpage. Each medium has its own rhythm.
 These are the things you will get wrong without explicit instruction —
 read them once before starting any non-trivial design work.
 
+- **NEVER publish local work as an Artifact on claude.ai.** This skill's
+  deliverables are self-contained HTML **files** on the user's disk — that
+  is the whole product. Do **not** call the `Artifact` tool (or any
+  claude.ai publish/hosting flow) to push a mockup, prototype, deck, or any
+  other design file to claude.ai. Deliver the local file path and stop;
+  publishing uploads the work to an external service, which is not wanted
+  here. If the user genuinely needs a hosted/shareable link, ask first and
+  let them decide — never do it on your own initiative.
 - **Style-object name collisions across Babel files break silently.**
   When you split a React/JSX prototype across multiple `<script
   type="text/babel" src="...">` files, each transpiled file gets its own
@@ -175,7 +183,9 @@ know what to adjust."
 ### 7. Tell the user the file path and stop
 
 Brief end-of-turn summary, one sentence, caveats and next steps only.
-Don't recap the whole task — the user can read the diff.
+Don't recap the whole task — the user can read the diff. Hand over the
+**local file path** — never publish it to claude.ai as an Artifact (see
+Gotchas). The file on disk is the deliverable.
 
 **Success criteria**: User has the file path. Summary is ≤ 2 sentences.
 
