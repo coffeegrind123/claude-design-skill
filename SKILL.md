@@ -15,7 +15,7 @@ when_to_use: |
   "design system", "tweakable", "game HUD", "inventory screen", "main
   menu", "logo system", "modernize this site", "image-to-code", "flier",
   "poster", "HTML email", "resume", "3D model", "map", "handoff".
-allowed-tools: Read, Write, Edit, Glob, Grep, WebFetch, WebSearch, Task, AskUserQuestion, TodoWrite, mcp__browser__*, Bash(cp:*), Bash(mv:*), Bash(rm:*), Bash(mkdir:*), Bash(ls:*), Bash(chromium:*), Bash(google-chrome:*), Bash(playwright:*), Bash(puppeteer:*), Bash(python:*), Bash(python3:*), Bash(node:*), Bash(npx:*), Bash(pip:*), Bash(npm:*), Bash(git:*), Bash(bash:*), Bash(curl:*), Bash(wget:*), Bash(Xvfb:*), Bash(xdpyinfo:*), Bash(pgrep:*), Bash(jq:*), Bash(file:*), Bash(find:*), Bash(grep:*), Bash(sed:*), Bash(awk:*), Bash(cat:*), Bash(wc:*), Bash(head:*), Bash(tail:*), Bash(date:*), Bash(ffmpeg:*), Bash(zip:*), Bash(gh:*)
+allowed-tools: Read, Write, Edit, Glob, Grep, WebFetch, WebSearch, Agent, Task, AskUserQuestion, TodoWrite, mcp__browser__*, Bash(cp:*), Bash(mv:*), Bash(rm:*), Bash(mkdir:*), Bash(ls:*), Bash(chromium:*), Bash(google-chrome:*), Bash(playwright:*), Bash(puppeteer:*), Bash(python:*), Bash(python3:*), Bash(node:*), Bash(npx:*), Bash(pip:*), Bash(npm:*), Bash(git:*), Bash(bash:*), Bash(curl:*), Bash(wget:*), Bash(Xvfb:*), Bash(xdpyinfo:*), Bash(pgrep:*), Bash(jq:*), Bash(file:*), Bash(find:*), Bash(grep:*), Bash(sed:*), Bash(awk:*), Bash(cat:*), Bash(wc:*), Bash(head:*), Bash(tail:*), Bash(date:*), Bash(ffmpeg:*), Bash(zip:*), Bash(gh:*)
 ---
 
 # Claude Design — Expert Designer
@@ -66,7 +66,7 @@ you don't have.
 
 ## Workflow
 
-Keep a `TodoWrite` list for anything with more than a couple of steps, and
+Keep a task list (`TodoWrite` or its successor) for anything with more than a couple of steps, and
 put every instruction from a multi-part message on it.
 
 **Design memory.** The work isn't done when the file is: the system behind
@@ -217,7 +217,7 @@ adherence steps in `preview-contract.md`. With a `DESIGN.md`, run
 `node <this skill's folder>/scripts/design-drift.mjs --design DESIGN.md <file>`
 and fix every error (off-system colours and fonts) by using the token or
 by asking to extend the system. On non-trivial work, spawn a
-`Task` subagent to review the rendered output against
+subagent (`Agent` tool, formerly `Task`) to review the rendered output against
 `references/craft/anti-ai-slop.md` and the smells audit; fix what it
 reports. Skip the reviewer for trivial copy or colour edits.
 
