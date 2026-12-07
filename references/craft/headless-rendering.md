@@ -175,6 +175,36 @@ This is far more reliable than squinting at a thumbnailed full
 render. A 1200×60 strip preserves enough detail to read 11px
 monospace.
 
+## Width sweep (every responsive design, before showing it)
+
+One render at 1440 and one at 390 misses the breakages users find first. Render
+at 390, 600, 820, 1024 and 1440, full height, composed into one sheet:
+
+```bash
+<skill>/scripts/render-widths.sh "Main Menu.html" /tmp/r "theme=ink"   # -> /tmp/r/Main-Menu-widths.jpg
+```
+
+`Read` the sheet and check each width for these traps, all seen in real reviews:
+
+- **Navigation gap between breakpoints.** Desktop tabs hidden at ≤1100px but
+  the phone tab bar only shown at ≤640px leaves tablets with no navigation.
+  Every width needs one of the two; let the tabs scroll inside their container
+  in between.
+- **`align-self: start` in a collapsed column.** A side panel aligned to start
+  in a desktop grid shrinks to its content width and hugs the left edge once
+  the layout becomes a single flex column. Reset it to `stretch`.
+- **`1fr` overflow.** `grid-template-columns: 1fr` lets a wide child (a facts
+  row, a long name) push the page wider than the phone. Use `minmax(0,1fr)` and
+  `min-width: 0` on flex children.
+- **Fixed row heights.** A `grid-template-rows` height that fits desktop
+  content crushes it at 2 columns (buttons squashed to slivers). Size the hero
+  row for its content, or use `min-height`.
+- **Desktop layout kicking in too early.** A two-column layout at 1024px with
+  big display type wraps every heading. Move the breakpoint up rather than
+  shrinking the type.
+- **Wrapping labels.** Tabs and short labels need `white-space: nowrap`.
+- **Overlays in the thumb zone.** Toasts and hints must clear the phone tab bar.
+
 ## Diagnostic techniques (deploy any time content goes missing)
 
 ### Per-element DOM-coordinate overlay
