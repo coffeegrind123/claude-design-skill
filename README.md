@@ -84,6 +84,17 @@ project, so the next session builds on it instead of starting over:
   node ~/.claude/skills/claude-design/scripts/design-drift.mjs --design DESIGN.md "designs/Landing Page.html"
   ```
 
+- **`scripts/consistency-sweep.mjs`** loads every screen in headless
+  Chrome and lists the small things that should match but don't: one
+  part styled differently across screens, near-duplicate sizes, `em`
+  sizes, corners that don't nest, inset vs edge-to-edge art, pill vs
+  plain labels on art. The procedure is
+  `references/craft/consistency-sweep.md`:
+
+  ```bash
+  node ~/.claude/skills/claude-design/scripts/consistency-sweep.mjs "Home.html" "Browse.html?tab=saved"
+  ```
+
 - The first time it creates `DESIGN.md`, the skill offers to add one line
   to your project's `CLAUDE.md` so sessions without the skill loaded also
   read the files.
@@ -99,7 +110,7 @@ The same files work with other tools that read DESIGN.md.
 | `components/` | original web components, plain JS, no build step, work from `file://`: `<ios-frame>` / `<android-frame>` / `<macos-window>` / `<browser-window>`, `<deck-stage>`, `<doc-page>`, `<tweaks-panel>`, `<image-slot>`, `timeline.js`, `<three-d-stage>`, `variant-cycle.js`. Index: `components/README.md` |
 | `references/authoring/` | design memory, preview contract, decks, animation, tweaks, React + Babel, calling Claude from a page, tool mapping |
 | `references/README.md` | the router: brief → guide, recipe, template and craft docs |
-| `scripts/` | `design-drift.mjs`, `vendor.ts` (library refresh) |
+| `scripts/` | `design-drift.mjs`, `consistency-sweep.mjs`, `render-widths.sh`, `vendor.ts` (library refresh) |
 
 **The library** (`references/`, about 3,600 files, mirroring each
 upstream's own layout so relative links resolve):

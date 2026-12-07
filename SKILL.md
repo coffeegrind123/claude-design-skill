@@ -249,13 +249,18 @@ exists, render draft and final at the same sizes and check the
 adherence steps in `preview-contract.md`. With a `DESIGN.md`, run
 `node <this skill's folder>/scripts/design-drift.mjs --design DESIGN.md <file>`
 and fix every error (off-system colours and fonts) by using the token or
-by asking to extend the system. On non-trivial work, spawn a
+by asking to extend the system. Once there are two or more screens, and
+whenever the user says something feels off or inconsistent, run the
+consistency sweep across all of them and their states
+(`references/craft/consistency-sweep.md`, `scripts/consistency-sweep.mjs`):
+snap each outlier to the value its role uses most, keep layouts and
+approved choices, and log the snaps in `DESIGN.md`. On non-trivial work, spawn a
 subagent (`Agent` tool, formerly `Task`) to review the rendered output against
 `references/craft/anti-ai-slop.md` and the smells audit; fix what it
 reports. Skip the reviewer for trivial copy or colour edits.
 
 **Success criteria**: no console errors, the render matches intent, the
-drift check exits 0, every listed problem fixed or reported.
+drift check exits 0, the sweep shows only differences named as separate roles, every listed problem fixed or reported.
 
 ### 8. Hand over
 
