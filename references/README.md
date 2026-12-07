@@ -6,7 +6,7 @@ folder. Each catalogue has its own full index:
 
 | Folder | What it is | Full index |
 |---|---|---|
-| `claude-design/` | the 21 core workflow guides (adapted from the Claude Design product) and the starter-component guide: **check here first** | the table in `../SKILL.md` step 3 |
+| `claude-design/` | the 21 core workflow guides (adapted from the Claude Design product): **check here first** | the table in `../SKILL.md` step 3 |
 | `skills/<name>/` | 143 workflow recipes: how to do a kind of work (`SKILL.md` + its scripts, references, assets) | `skills/_INDEX.md` |
 | `design-templates/<name>/` | 115 rendering templates: a recipe plus a finished `example.html` to match | `design-templates/_INDEX.md` (by mode) |
 | `design-systems/<name>/` | 28 complete visual systems with drop-in tokens | `design-systems/_INDEX.md` |
@@ -14,6 +14,8 @@ folder. Each catalogue has its own full index:
 | `authoring/` | this skill's own technique notes (React+Babel, decks, tweaks, previews) | below |
 | `design-md/` | the DESIGN.md format spec, examples, CLI | `design-md/cli.md` |
 | `game-ui/` | the gameuidatabase reference pipeline | `game-ui/SKILL.md` |
+| `../components/` | the skill's own web components: device frames, deck stage, doc page, tweaks panel, image slot, timeline, 3D stage | `../components/README.md` |
+| `authoring/design-memory.md` | how DESIGN.md and PRODUCT.md keep later sessions consistent | — |
 | `docs/skills-protocol.md` | what the `od:` frontmatter in skills and templates means | — |
 
 **Skill or template?** A *template* is a known artifact shape with a baked
@@ -38,7 +40,7 @@ skills for the craft.
 | Landing / marketing / company site | `claude-design/frontend-design.md`, `craft/taste-dials.md` | `skills/taste-skill/` (full site pipeline), `design-templates/saas-landing/`, `pricing-page/`, `waitlist-page/`, `skills/frontend-design/`, `skills/copywriting/` |
 | Redesign / polish an existing UI | `craft/redesign-audit.md` | `skills/impeccable/` (`reference/critique.md`, `audit.md`, `polish.md`, `quieter.md`, `bolder.md`), `skills/redesign-skill/` |
 | App UI / dashboard / admin | `claude-design/interactive-prototype.md`, `design-templates/dashboard/` | `live-dashboard/`, `kanban-board/`, `github-dashboard/`, `skills/shadcn-ui/`, `craft/state-coverage.md`, `craft/form-validation.md` |
-| Mobile screens / onboarding | `claude-design/starter-components.md` (device frames), `design-templates/mobile-app/` | `mobile-onboarding/`, `wireframe-mobile-flow/`, `skills/apple-hig/`, `skills/platform-design/`, `skills/swiftui-design/` |
+| Mobile screens / onboarding | `../components/device-frames.md`, `design-templates/mobile-app/` | `mobile-onboarding/`, `wireframe-mobile-flow/`, `skills/apple-hig/`, `skills/platform-design/`, `skills/swiftui-design/` |
 | Wireframes / low-fi | `claude-design/wireframe.md`, `design-templates/wireframe-sketch/` | `wireframe-greybox/`, `wireframe-annotated/`, `wireframe-mobile-flow/` |
 | Login / auth flow | `skills/login-flow/` | `craft/form-validation.md` |
 | Slide deck | `claude-design/make-a-deck.md`, `authoring/slide-decks.md` | `design-templates/html-ppt/` (runtime, 36 themes, 31 layouts, `references/`), the `html-ppt-*` and `*-deck` templates, `skills/deck-*`, `skills/slides/`, `skills/ppt-keynote/` |

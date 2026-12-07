@@ -14,6 +14,19 @@ can use it. For finished examples of the folder shape, see
 `references/design-systems/` (`_INDEX.md` lists them; `stripe/` and
 `linear-app/` are good complete ones).
 
+## Where it lives
+
+When the system belongs to the project you're working in, its `DESIGN.md`
+goes at the **project root**: that's where later sessions look for it
+(`references/authoring/design-memory.md`). Put the rest of the folder
+under `design-system/` and point to it from DESIGN.md prose with external
+references (`@design-system/components/forms/button.html`);
+`scripts/design-drift.mjs` (in this skill's folder) checks them for broken
+links, since the published design.md CLI doesn't yet. Log the system's
+creation under DESIGN.md's `## Decisions`, and offer the `CLAUDE.md`
+pointer line (design-memory §7). A system made for another company or
+project keeps the standalone `<brand>-design-system/` folder below.
+
 ## Folder layout
 
 Use this unless the source codebase or brand has its own convention:
@@ -234,8 +247,8 @@ not primitives. Functionality can be faked; visuals must match exactly.
   exists, and say so.
 - **The source wins over convention.** When its values differ from the
   library it resembles (shadcn, MUI ...), keep the source's. Copy exact
-  paddings, radii, font sizes, line-heights and letter-spacing; never snap
-  them to a 4/8 px grid or to framework defaults. 5px stays 5px.
+  paddings, radii, font sizes, line-heights and letter-spacing as measured;
+  don't round them onto a spacing grid or a framework's defaults. 5px stays 5px.
 - **Don't shortcut iconography** in kits and slides: copy the real assets,
   no hand-drawn SVG approximations or emoji stand-ins.
 - Unless the source clearly has them, avoid: blue-to-purple gradients,

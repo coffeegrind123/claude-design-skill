@@ -78,6 +78,18 @@ you don't have.
 Keep a `TodoWrite` list for anything with more than a couple of steps, and
 put every instruction from a multi-part message on it.
 
+**Design memory.** The work isn't done when the file is: the system behind
+it lives in the project as `DESIGN.md` (look, tokens, decisions, artifact
+index) and `PRODUCT.md` (product facts), so later sessions stay
+consistent. `references/authoring/design-memory.md` has the procedure;
+the steps below say when each part happens.
+
+### 0. Load the project's design memory
+
+Before asking anything, look for `DESIGN.md` and `PRODUCT.md` at the
+project root. If they exist they are the contract: don't re-ask what they
+answer, build from their tokens, and say in one line what you loaded.
+
 ### 1. Ask
 
 Use `AskUserQuestion` when starting something new or when the ask is
@@ -148,7 +160,7 @@ the structure that makes that output come out right and export cleanly.
 | PDF export | `save-as-pdf.md` |
 | Single offline file | `save-as-standalone-html.md` |
 | Hand off to implementation | `handoff-to-claude-code.md` |
-| Device frames, deck shell, doc pages, tweaks panel | `starter-components.md` |
+| Device frames, deck shell, doc pages, tweaks panel, image slots, timeline, 3D stage | `components/README.md` (in this skill's folder) |
 
 For deeper material (Open Design recipes and templates, design systems,
 taste and critique skills, game UI), start at `references/README.md`.
@@ -163,9 +175,15 @@ direction, freeze it as a contract and build the rest from it
 (`references/authoring/preview-contract.md`): the approved draft is the
 spec, and the final extends it rather than reinterpreting it.
 
+On approval, write or update `DESIGN.md` (tokens copied from the draft's
+CSS, rationale, a Decisions entry) and `PRODUCT.md`, then
+`npx -y @google/design.md lint DESIGN.md` (`design-memory.md` §2–3). The
+first time a project gets a `DESIGN.md`, ask whether to add the pointer
+line to its `CLAUDE.md` (§7).
+
 **Success criteria**: the user saw the rendered draft in the conversation
 and approved it, or the job is a small one-shot and you said you skipped
-this.
+this; `DESIGN.md` reflects the approved direction and lints clean.
 
 ### 5. Build
 
@@ -176,11 +194,16 @@ this.
   revision, copy to `v2` and edit the copy so the old one survives.
 - Variations go into the existing file as labelled rounds (`options.md`),
   or behind an in-page switcher, not into a pile of separate files.
-- Use starter components for device frames, deck shells, printable pages
-  and tweak panels instead of hand-building them
-  (`starter-components.md`); copy them into the project.
+- Use the skill's own components (`components/` in this skill's folder:
+  device frames, deck shell, printable pages, tweaks panel, image slots,
+  animation timeline, 3D stage) instead of hand-building them
+  (`components/README.md`); copy the files into the project. They are
+  plain JavaScript and work when the page is opened from disk.
 - Write canonical HTML: close every non-void element, double-quote every
   attribute.
+- With a `DESIGN.md`: use its tokens as CSS custom properties and reuse
+  components from the files its Artifacts table lists. A new colour, font,
+  radius or component kind is a system change: ask, then record it.
 
 ### 6. Verify
 
@@ -188,19 +211,24 @@ Check the file loads without console errors and renders (headless Chrome
 or the `browser` MCP tools; `toolset-mapping.md`). Audit it against
 `references/craft/llm-ui-smells.md` and fix what it flags. If a contract
 exists, render draft and final at the same sizes and check the
-adherence steps in `preview-contract.md`. On non-trivial work, spawn a
+adherence steps in `preview-contract.md`. With a `DESIGN.md`, run
+`node <this skill's folder>/scripts/design-drift.mjs --design DESIGN.md <file>`
+and fix every error (off-system colours and fonts) by using the token or
+by asking to extend the system. On non-trivial work, spawn a
 `Task` subagent to review the rendered output against
 `references/craft/anti-ai-slop.md` and the smells audit; fix what it
 reports. Skip the reviewer for trivial copy or colour edits.
 
-**Success criteria**: no console errors, the render matches intent,
-every listed problem fixed or reported.
+**Success criteria**: no console errors, the render matches intent, the
+drift check exits 0, every listed problem fixed or reported.
 
 ### 7. Hand over
 
 Give the absolute path and a summary of at most three sentences: caveats
 and next steps only. If a draft was approved, say whether the final
-matches it or name the differences.
+matches it or name the differences. Say what changed in `DESIGN.md` /
+`PRODUCT.md` (new tokens, decisions, artifacts), and add this file to the
+Artifacts table.
 
 ## Design direction
 

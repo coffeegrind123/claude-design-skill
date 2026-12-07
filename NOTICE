@@ -6,9 +6,9 @@ This bundled skill ships content adapted from several upstream sources:
 1. Claude Design (Anthropic Labs, claude.ai/design). SKILL.md and
    references/claude-design/ adapt the product's design process and its
    workflow guides to Claude Code's tools, rewritten in our own words. No
-   Anthropic prompt text or component code is redistributed. Anthropic's
-   starter components, when a user has them, live in starter-components/,
-   which is gitignored and never published.
+   Anthropic prompt text or component code is redistributed; the
+   components/ folder is original code written for this repository,
+   without reference to Anthropic's component source.
 
 2. Open Design (https://github.com/nexu-io/open-design, Apache-2.0),
    commit de4359c6e (2026-12-03). Mirrored with upstream's folder layout:

@@ -28,11 +28,23 @@ screenshot PPTX export, PDF export, standalone HTML, and handoff.
 `references/authoring/toolset-mapping.md` maps every hosted tool and format
 to its Claude Code equivalent.
 
-**Starter components** (device frames, deck shell, printable pages, tweaks
-panel, image slot, 3D stage, animation engine) are Anthropic's code and are
-not distributed here. If you have them, put them in `starter-components/`
-at the skill root (gitignored); `references/claude-design/starter-components.md`
-documents each one and a fallback the skill uses when the folder is absent.
+**Components** (`components/`): the skill's own web components, written
+for this repo and tested from `file://` and http in headless Chrome:
+`<ios-frame>` / `<android-frame>` / `<macos-window>` / `<browser-window>`
+device frames, `<deck-stage>` (decks: scaling, keys, rail, speaker notes,
+one page per slide in print), `<doc-page>` (printable documents, Letter /
+A4 / custom sizes), `<tweaks-panel>`, `<image-slot>` (drop-to-fill
+placeholders that persist), `timeline.js` (deterministic animation clock
+with frame export to video) and `<three-d-stage>` (three.js viewer with
+GLB / OBJ download). Plain JavaScript, no build step. Index:
+`components/README.md`.
+
+**Design memory**: the skill saves the design system it works with into
+the user's project as `DESIGN.md` (Google's format, linted with
+`npx @google/design.md`) plus `PRODUCT.md`, with a dated decisions log and
+an index of the designs built, and checks every artifact for drift with
+`scripts/design-drift.mjs`. Later sessions load both files first and stay
+consistent (`references/authoring/design-memory.md`).
 
 **The library**: `references/` (3,600 files, about 87 MB) mirrors its upstreams' own folder
 layout, so relative links inside vendored files resolve.
@@ -120,17 +132,20 @@ Or invoke explicitly via `/skills`.
 
 The model:
 
+0. Loads the project's `DESIGN.md` and `PRODUCT.md` when they exist, and
+   doesn't re-ask what they answer.
 1. Asks a focused round of questions with `AskUserQuestion` (starting
    point, aesthetic when nothing is attached, variations, priorities).
 2. Gathers design context from your codebase, design system or screenshots.
 3. Reads the guide for the kind of work (`references/claude-design/`).
 4. Writes an early draft with its assumptions and placeholders, renders it
-   so you see it in the conversation, and freezes it once you approve.
+   so you see it in the conversation, and freezes it once you approve:
+   the approved system is written to `DESIGN.md` / `PRODUCT.md`.
 5. Builds the design into that file (`Landing Page.html`, `Pitch Deck v2.html`),
    presenting alternatives as labelled rounds (`1a`, `1b`, `2a`…).
-6. Verifies: console errors, a render, the LLM UI Smells audit, and a
-   `Task` reviewer on non-trivial work.
-7. Gives you the path.
+6. Verifies: console errors, a render, the LLM UI Smells audit, a drift
+   check against `DESIGN.md`, and a `Task` reviewer on non-trivial work.
+7. Gives you the path and says what changed in the design memory.
 
 ## Caveats vs. the hosted Claude Design product
 
@@ -200,8 +215,8 @@ This skill bundles content adapted from these upstream sources:
 1. **Claude Design** (Anthropic Labs) — the product's design process and its
    workflow guides, rewritten in our own words for Claude Code
    (`SKILL.md`, `references/claude-design/`). No Anthropic text or code is
-   redistributed; the starter components stay local (`starter-components/`,
-   gitignored).
+   redistributed. The components in `components/` are original code
+   written for this repo.
 2. **Open Design** ([nexu-io/open-design][od]) — Apache 2.0 open-source
    replica of Claude Design. Most of the `references/` tree is vendored here.
 3. **design.md** ([google-labs-code/design.md][dmd]) — Apache 2.0. The

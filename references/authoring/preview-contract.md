@@ -51,11 +51,14 @@ On approval, write `<Name> contract.md` next to the preview. Every value
 is copied from the preview's code, not paraphrased:
 
 - **Source** — the approved preview's file name (and version).
-- **Tokens** — every CSS custom property with its exact value: colours
-  (hex / oklch), font families and weights, the type scale in px or rem,
-  spacing steps, radii, shadows, durations and easings. If the preview
-  had a tweaks panel, the values the user settled on (read its
-  `localStorage` or ask), now the defaults.
+- **Tokens** — not here: they go into the project's `DESIGN.md`
+  (`design-memory.md` §3), which outlives this file. Copy every CSS
+  custom property with its exact value (colours, font families and
+  weights, the type scale, spacing, radii, shadows, durations and
+  easings) into its front matter. If the preview had a tweaks panel, the
+  values the user settled on (read its `localStorage` or ask) are the
+  values that go in. The contract names the DESIGN.md version it used
+  (the date of the latest Decisions entry).
 - **Layout** — per section: grid / columns, alignment, max widths,
   breakpoints, what sits where.
 - **Components** — each one in the preview with its states (default,
@@ -85,8 +88,9 @@ is copied from the preview's code, not paraphrased:
 
 1. Render the preview and the final at the same viewport sizes and `Read`
    both, section by section for the parts the preview covered.
-2. Diff the tokens: the final's custom properties against the contract.
-   Any value that differs is a bug unless the contract records the change.
+2. Check token drift: `scripts/design-drift.mjs --design DESIGN.md <final>`
+   (`design-memory.md` §5). Any colour or font outside the system is a
+   bug unless DESIGN.md records the change.
 3. Exercise every interaction listed in the contract in the final (the
    browser MCP tools or a headless script); each must still work.
 4. Report the result in the end-of-turn summary: "matches the approved
