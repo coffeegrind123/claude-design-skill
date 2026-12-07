@@ -81,6 +81,9 @@ Before asking anything, look for `DESIGN.md` and `PRODUCT.md` at the
 project root. If they exist they are the contract: don't re-ask what they
 answer, build from their tokens, and say in one line what you loaded.
 
+**Success criteria**: you said which of `DESIGN.md` / `PRODUCT.md` you
+loaded, or that neither exists.
+
 ### 1. Ask
 
 Use `AskUserQuestion` when starting something new or when the ask is
@@ -108,6 +111,9 @@ What to cover on new work:
 
 When the answer is a reaction to something visual ("which of these?"),
 build 2–3 real candidates first, render them, and then ask.
+
+**Success criteria**: every open question that changes the build is
+answered, or you said why you skipped asking.
 
 ### 2. Gather design context
 
@@ -156,6 +162,8 @@ the structure that makes that output come out right and export cleanly.
 For deeper material (Open Design recipes and templates, design systems,
 taste and critique skills, game UI), start at `references/README.md`.
 
+**Success criteria**: you `Read` every guide whose row matches the job.
+
 ### 4. Show an early draft, then freeze it
 
 Start the file with your assumptions, the context you found and your
@@ -196,6 +204,9 @@ this; `DESIGN.md` reflects the approved direction and lints clean.
   components from the files its Artifacts table lists. A new colour, font,
   radius or component kind is a system change: ask, then record it.
 
+**Success criteria**: the file exists at its final path, opens from
+disk, and uses only approved tokens and components.
+
 ### 6. Verify
 
 Check the file loads without console errors and renders (headless Chrome
@@ -220,6 +231,9 @@ and next steps only. If a draft was approved, say whether the final
 matches it or name the differences. Say what changed in `DESIGN.md` /
 `PRODUCT.md` (new tokens, decisions, artifacts), and add this file to the
 Artifacts table.
+
+**Success criteria**: the user has the absolute path and the summary, and
+`DESIGN.md` lists the file.
 
 ## Design direction
 
