@@ -9,7 +9,7 @@ Put these five steps on the `TodoWrite` list and work through them in order:
 1. **Ask.** Run an opening round of `AskUserQuestion` (see "Questions" below).
 2. **Collect design context.** Find the UI kit, design system, codebase or screenshots the work must sit in. Copy every component you will reuse and read every relevant example before drawing anything.
 3. **Write the preview.** Start the design file with your assumptions, the context you found and your reasoning, written the way a junior designer briefs a manager, with placeholders where the designs will go. Show it to the user right away. This file is the preview of `references/authoring/preview-contract.md`: once approved it is frozen into `<Name> contract.md`, and the final grows from the same file.
-4. **Build it out.** Fill the placeholders, then show the user again as soon as something real is on screen. End with a short list of suggested next steps.
+4. **Build it out.** Fill the placeholders, then show the user again as soon as something real is on screen. Cover the whole surface: every tab, sub-view, dialog and state of the page or area being designed, reachable in the mock (see SKILL.md step 6). End with a short list of suggested next steps.
 5. **Verify and iterate.** Render, check, fix (see "Show and verify").
 
 ## Design context comes first

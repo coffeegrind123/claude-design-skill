@@ -221,6 +221,15 @@ this; `DESIGN.md` reflects the approved direction and lints clean.
   plain JavaScript and work when the page is opened from disk.
 - Write canonical HTML: close every non-void element, double-quote every
   attribute.
+- **A screen is the whole surface, not its first view.** When you mock a
+  page or area (a "Casual" hub, a "Competitive" section, Settings), build
+  every sub-view, tab, sub-tab, drawer, dialog and state that belongs to it
+  in the same pass, working and reachable: switchable tabs, a "Preview
+  state" control for loading / empty / error / in-progress / success,
+  and real dialogs. Inventory the surface from the code or brief first and
+  build from that list. Reviewing everything while the user is looking at
+  that area beats adding pieces round by round; don't ask whether to
+  include them.
 - With a `DESIGN.md`: use its tokens as CSS custom properties and reuse
   components from the files its Artifacts table lists. A new colour, font,
   radius or component kind is a system change: ask, then record it.
