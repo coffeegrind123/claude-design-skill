@@ -144,14 +144,30 @@ this session (new tokens, decisions, artifacts), or that nothing did.
 ## 7. Make later sessions find it
 
 A session that doesn't load this skill still reads the project's
-`CLAUDE.md`. The first time you create `DESIGN.md` in a project, ask with
-`AskUserQuestion` whether to add this line to the project's `CLAUDE.md`
-(create the file if it doesn't exist):
+`CLAUDE.md`, and later work (another screen, a different surface of the same
+product, a context reset mid-job) depends on finding the system. So the
+pointer is part of writing `DESIGN.md`, not an extra: the first time you
+create `DESIGN.md` in a project, add the pointer yourself, without asking,
+and say in the hand-over that you did.
+
+- **Where:** the nearest `CLAUDE.md` above `DESIGN.md` (the project's, or the
+  app's in a monorepo). If none exists, create one at the project root with
+  just the pointer.
+- **Follow the file's own rules.** Read the `CLAUDE.md` first. If it sets a
+  format (section style, a line limit per pointer, "docs go under `docs/`
+  and are registered in an index"), write the pointer in that form and
+  register the doc where it says. Otherwise add one line:
 
 ```markdown
 - Design: before any UI work read `DESIGN.md` (visual system) and `PRODUCT.md` (product facts); build from their tokens and keep both updated.
 ```
 
-Add it only on a yes. If the project already has such a line, or the user
-said no before (check `PRODUCT.md`'s Constraints or the Decisions log for
-"no CLAUDE.md pointer"), don't ask again.
+- **Include the working rules the user gave** that a later session must
+  keep (for example "one screen at a time, tuned with me before the next"),
+  in the same few lines.
+- **Don't commit it** unless the user asked for commits; edit the file in
+  place like any other change.
+- **Skip it** only if the project already has a pointer (update it instead
+  when `DESIGN.md` moved), or the user has said no before (check
+  `PRODUCT.md` Constraints or the Decisions log for "no CLAUDE.md pointer").
+  If the user objects afterwards, remove it and log that decision.

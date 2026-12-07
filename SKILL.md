@@ -196,8 +196,10 @@ spec, and the final extends it rather than reinterpreting it.
 On approval, write or update `DESIGN.md` (tokens copied from the draft's
 CSS, rationale, a Decisions entry) and `PRODUCT.md`, then
 `npx -y @google/design.md lint DESIGN.md` (`design-memory.md` §2–3). The
-first time a project gets a `DESIGN.md`, ask whether to add the pointer
-line to its `CLAUDE.md` (§7).
+first time a project gets a `DESIGN.md`, add the pointer to its `CLAUDE.md`
+yourself, in the form that file's own rules ask for, without asking (§7).
+Keep `DESIGN.md` current as you go (decisions, components, artifacts, a
+progress list), not only at the end: a long job can lose its context.
 
 **Success criteria**: the user saw the rendered draft in the conversation
 and approved it, or the job is a small one-shot and you said you skipped
