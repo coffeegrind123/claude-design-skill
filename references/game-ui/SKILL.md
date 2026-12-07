@@ -133,12 +133,23 @@ the left?"), check it instead of guessing:
    buttons, the key-hint footer and mobile bottom rows"), then design to it.
 4. Record the finding in the project's `DESIGN.md` Decisions so it isn't
    re-litigated.
+5. Cover the whole surface: a screen with tabs gets a pass per tab, each under
+   its own screen type (a profile: "Game Totals and Progress", "Logs and
+   History", "Challenges & Achievements", "Missions and Quests", "Daily & Timed
+   Rewards", "Profile Customization"). When no category exists (account,
+   sign-in, codes), search the screenshots' text with exact phrases ("redeem
+   code", "sign out", "log out", "account id") and keep the popular games.
 
 Findings that held across shooter menus (24 screens): text menu items and
 buttons carry no icons; modes needing visuals use art tiles; icons appear in
 icon-only utility clusters (friends, chat, settings, store), the controller
 key-hint footer, and mobile bottom rows; a top tab rail with one filled active
 tab; a single signal accent colour.
+
+Findings that held across profile and career screens (140 screens): see
+`craft/app-ui-feel.md` "Profile and career pages (games)"; badges as pills in 0
+of 24 games, stats split into sections from a left list in 8, challenges one
+period at a time with the reward in a block at the row's end in 12 of 14.
 
 ## Rules
 

@@ -41,11 +41,16 @@ you don't have.
   for a design; if the user wants a hosted link, they ask for it.
 - **Grep a class or id name before you use it.** A new modifier that matches
   an existing local class (`.md`, `.fill`) or a duplicate id silently restyles
-  or rewires something else. Search the stylesheets and the page first.
+  or rewires something else. Search the stylesheets and the page first, and
+  the shared scripts for the `data-*` attributes they listen for: a shell that
+  handles every `[data-tab]` click throws on yours.
 - **Counts, links and lists in a mock come from the real code or the brief.**
   An invented "Show all 412 maps" or a list that ignores the product's own
   rules (which items a mode may hold) has to be redone once someone asks how
   it works. Read the code that decides it and port the rules into the mock.
+  When the product has a read-only source (its own API, image mirror or data
+  file), use it for real items, pictures and counts; page through it gently,
+  label anything simulated ("Sample dates"), and leave crude real names out.
 - **The user can't see what you `Read`.** To show work: give the
   absolute path, render it to PNG (`references/craft/headless-rendering.md`)
   and `Read` the PNG so it appears in the conversation. If you can't
@@ -72,6 +77,13 @@ you don't have.
   Build it into the first draft: depth, not flat fills
   (`craft/depth-and-layering.md`); no `·` separators, ▲/▼ deltas, icons on
   text buttons or web-style slide/lift hovers (`craft/app-ui-feel.md`).
+- **Port the product's brand mark exactly.** Copy the logo's markup and CSS
+  from the product's code (every line of the wordmark, its effects, its size in
+  the bar) and compare the render with the live one; a mock that drops a line
+  or an effect reads as broken. Don't restyle it.
+- **Research every tab of a surface, not just its first view.** Each tab is its
+  own screen type in the references; a tab with no category (account, sign-in)
+  is found by its on-screen words.
 - **Never use `scrollIntoView`**; set `scrollTop` / `window.scrollTo`.
 - **Slides and screens are 1-indexed** in speech: "slide 5" is
   `data-screen-label="05"`, never index 4.
