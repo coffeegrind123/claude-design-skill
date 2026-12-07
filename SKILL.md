@@ -75,7 +75,7 @@ index) and `PRODUCT.md` (product facts), so later sessions stay
 consistent. `references/authoring/design-memory.md` has the procedure;
 the steps below say when each part happens.
 
-### 0. Load the project's design memory
+### 1. Load the project's design memory
 
 Before asking anything, look for `DESIGN.md` and `PRODUCT.md` at the
 project root. If they exist they are the contract: don't re-ask what they
@@ -84,7 +84,7 @@ answer, build from their tokens, and say in one line what you loaded.
 **Success criteria**: you said which of `DESIGN.md` / `PRODUCT.md` you
 loaded, or that neither exists.
 
-### 1. Ask
+### 2. Ask
 
 Use `AskUserQuestion` when starting something new or when the ask is
 ambiguous. One focused round is usually right; skip it for small edits,
@@ -115,7 +115,7 @@ build 2–3 real candidates first, render them, and then ask.
 **Success criteria**: every open question that changes the build is
 answered, or you said why you skipped asking.
 
-### 2. Gather design context
+### 3. Gather design context
 
 Good designs grow from existing context, not from scratch. Read the
 codebase, design system, UI kit or screenshots the user gave you; if they
@@ -130,7 +130,7 @@ extraction). Mocking a product from nothing is the last resort.
 (palette, type, density, component style), or the user has chosen an
 aesthetic.
 
-### 3. Read the matching guide
+### 4. Read the matching guide
 
 Before building, `Read` the guide for the kind of work. Each one carries
 the structure that makes that output come out right and export cleanly.
@@ -164,7 +164,7 @@ taste and critique skills, game UI), start at `references/README.md`.
 
 **Success criteria**: you `Read` every guide whose row matches the job.
 
-### 4. Show an early draft, then freeze it
+### 5. Show an early draft, then freeze it
 
 Start the file with your assumptions, the context you found and your
 design reasoning, with placeholders where the designs will go, and show
@@ -184,7 +184,7 @@ line to its `CLAUDE.md` (§7).
 and approved it, or the job is a small one-shot and you said you skipped
 this; `DESIGN.md` reflects the approved direction and lints clean.
 
-### 5. Build
+### 6. Build
 
 - One HTML file by default. Split into several only when the user wants
   reusable parts or a screen repeats heavily; link pages with relative
@@ -207,7 +207,7 @@ this; `DESIGN.md` reflects the approved direction and lints clean.
 **Success criteria**: the file exists at its final path, opens from
 disk, and uses only approved tokens and components.
 
-### 6. Verify
+### 7. Verify
 
 Check the file loads without console errors and renders (headless Chrome
 or the `browser` MCP tools; `toolset-mapping.md`). Audit it against
@@ -224,7 +224,7 @@ reports. Skip the reviewer for trivial copy or colour edits.
 **Success criteria**: no console errors, the render matches intent, the
 drift check exits 0, every listed problem fixed or reported.
 
-### 7. Hand over
+### 8. Hand over
 
 Give the absolute path and a summary of at most three sentences: caveats
 and next steps only. If a draft was approved, say whether the final
@@ -243,7 +243,7 @@ its copy style, palette, hover and press states, motion, shadows, card
 and layout patterns, and density. Recreate from source code when you
 have it; code is a better source than screenshots.
 
-**Without one** (after asking, step 1), read
+**Without one** (after asking, step 2), read
 `references/claude-design/frontend-design.md` and commit to a clear
 direction. Defaults once the user has answered:
 

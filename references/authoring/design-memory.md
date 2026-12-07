@@ -29,7 +29,7 @@ wins for that app).
 - **Neither, but there's code:** extract the system from the code
   (`references/claude-design/create-design-system.md`), confirm it with
   the user, and write DESIGN.md before designing on top of it.
-- **Neither, greenfield:** ask as usual (SKILL.md step 1); the files get
+- **Neither, greenfield:** ask as usual (SKILL.md step 2); the files get
   written when a direction is approved (step 3 below).
 - **A redesign / rebrand request:** the old DESIGN.md is evidence, not the
   contract. Keep PRODUCT.md, replace DESIGN.md when the new direction is
