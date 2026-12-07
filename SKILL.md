@@ -1,29 +1,20 @@
 ---
 name: claude-design
-description: "Claude Design (Anthropic Labs) as a Claude Code skill — produce polished visual work (hi-fi designs, interactive prototypes, wireframes, slide decks, documents, fliers, emails, animations, 3D objects, maps, game UIs) as self-contained HTML, working as an expert designer with the user as manager. Follows the product's design process: ask, gather design context, show an early draft with assumptions, present options as labelled rounds, build, verify. 21 workflow guides (deck, doc, PPTX/PDF/standalone export, design system, handoff, and more) adapted to Claude Code tools, plus a library vendored from nexu-io/open-design and google-labs-code/design.md (Apache 2.0: 143 skills, 115 templates with example outputs, 28 design systems), Leonxlnx/taste-skill 2.5 (MIT), pbakaus/impeccable (Apache 2.0), the LLM UI Smells audit, and a game-UI reference pipeline (gameuidatabase.com)."
+description: "Claude Design (Anthropic Labs) as a Claude Code skill: produce polished visual work (hi-fi designs, interactive prototypes, wireframes, slide decks, documents, fliers, emails, animations, 3D objects, maps, game UIs) as self-contained HTML, working as an expert designer with the user as manager. Follows the product's process: ask, gather design context, show an early draft, present options as labelled rounds, build, verify. Ships 21 workflow guides, export to PPTX/PDF, and a vendored design library (see references/README.md)."
 when_to_use: |
-  Use when the user wants to design, prototype, mock up, sketch,
-  wireframe, build a deck, build slides, build a landing page or
-  one-pager, build an interactive UI demo, recreate a UI from
-  screenshots or a codebase, build marketing collateral, build
-  animations or motion graphics, build shader wallpapers, build pitch
-  decks, build mobile screens, build a dashboard, or any visual
-  deliverable that ends in a shareable HTML file.
+  Use when the user wants to design, prototype, mock up, wireframe, or
+  build slides, a landing page, an interactive demo, marketing
+  collateral, an animation, a shader wallpaper, mobile screens, a
+  dashboard, a game UI, or any visual deliverable that ends in a
+  shareable HTML file. Also for recreating a UI from screenshots or
+  code, brand kits, redesigns, and PPTX/PDF export.
   Examples: 'design an iOS signup flow for a bikesharing app', 'build a
-  12-slide pitch deck for our seed round', 'create 5 interactive shader
-  wallpapers', 'wireframe an admin dashboard, sidebar + dense layout',
-  'make this landing page tweakable — accent color, type scale,
-  density'.
-  Trigger phrases: "design", "prototype", "mockup", "wireframe", "make
-  a deck", "slides", "presentation", "landing page", "one-pager",
-  "marketing site", "pitch deck", "interactive demo", "animation",
-  "shader", "iridescent", "particle effect", "loader", "onboarding
-  flow", "design system", "tweakable", "live controls", "game UI",
-  "game HUD", "inventory screen", "main menu", "game interface",
-  "brand kit", "logo system", "identity", "redesign", "modernize this
-  site", "image-to-code", "recreate from a screenshot", "flier",
-  "poster", "HTML email", "report", "resume", "export to PPTX", "save as
-  PDF", "3D model", "map", "design system", "handoff".
+  12-slide pitch deck for our seed round', 'wireframe an admin
+  dashboard', 'make this landing page tweakable'.
+  Trigger phrases: "mockup", "pitch deck", "presentation", "one-pager",
+  "design system", "tweakable", "game HUD", "inventory screen", "main
+  menu", "logo system", "modernize this site", "image-to-code", "flier",
+  "poster", "HTML email", "resume", "3D model", "map", "handoff".
 allowed-tools: Read, Write, Edit, Glob, Grep, WebFetch, WebSearch, Task, AskUserQuestion, TodoWrite, mcp__browser__*, Bash(cp:*), Bash(mv:*), Bash(rm:*), Bash(mkdir:*), Bash(ls:*), Bash(chromium:*), Bash(google-chrome:*), Bash(playwright:*), Bash(puppeteer:*), Bash(python:*), Bash(python3:*), Bash(node:*), Bash(npx:*), Bash(pip:*), Bash(npm:*), Bash(git:*), Bash(bash:*), Bash(curl:*), Bash(wget:*), Bash(Xvfb:*), Bash(xdpyinfo:*), Bash(pgrep:*), Bash(jq:*), Bash(file:*), Bash(find:*), Bash(grep:*), Bash(sed:*), Bash(awk:*), Bash(cat:*), Bash(wc:*), Bash(head:*), Bash(tail:*), Bash(date:*), Bash(ffmpeg:*), Bash(zip:*), Bash(gh:*)
 ---
 
