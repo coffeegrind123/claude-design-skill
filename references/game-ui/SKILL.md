@@ -112,6 +112,29 @@ Some screens are short clips. Their tiles have `kind: "video"` and a `full` URL 
 
 `scripts/search.js` with any query. It returns three buckets: **games** (`gameData.php?id=`), **screen types** (`index.php?scrn=`), and a **text-in-screenshots** count (`index.php?text=…&set=1`). Branch into Workflow A / B / D from the bucket that fits.
 
+## Workflow F — verify a convention before designing it
+
+When a design decision depends on genre convention ("do shooter menus put icons
+on buttons?", "where does the play button go?", "do lobbies show the party on
+the left?"), check it instead of guessing:
+
+1. Pull a spread of 12–24 screens of that screen type in the genre:
+   `index.php?scrn=<typeID>&tag=<genreID>&set=1` (main menu = `scrn=2`,
+   shooter = `tag=1`), scroll, extract, then pick at most two screens per game.
+2. Compose them into contact sheets (6 per sheet, 760×428 each) with Pillow and
+   `Read` the sheets, not each image. Label each tile with its game.
+3. State the finding as counts and examples ("text menu items carry no icons
+   in Halo Infinite, Doom, Far Cry 6, BF V...; icons appear only on utility
+   buttons, the key-hint footer and mobile bottom rows"), then design to it.
+4. Record the finding in the project's `DESIGN.md` Decisions so it isn't
+   re-litigated.
+
+Findings that held across shooter menus (24 screens): text menu items and
+buttons carry no icons; modes needing visuals use art tiles; icons appear in
+icon-only utility clusters (friends, chat, settings, store), the controller
+key-hint footer, and mobile bottom rows; a top tab rail with one filled active
+tab; a single signal accent colour.
+
 ## Rules
 
 - **Lead with images.** This skill exists to put real UI screenshots in front of the agent/user. Download and `Read` them — don't just hand back URLs or describe from memory.
@@ -126,6 +149,16 @@ Some screens are short clips. Their tiles have `kind: "video"` and a `full` URL 
 
 ## Pitfalls
 
+
+- After the browser is restarted (or another tool replaced it), the next
+  navigation lands on the Cloudflare page again: call `bypass_cloudflare` once
+  before running any script, or the grid extract silently returns nothing.
+- Grid tiles render by script after `navigate` settles; poll for
+  `[data-imageid]` (up to ~15s) inside the extract script instead of
+  extracting immediately.
+- The browser is shared. A heavy page (a WebGL app, a game client) loaded in it
+  earlier can make `navigate`/`screenshot` time out for everything after;
+  `stop_browser` and `start_browser` fixes it.
 See [references/api-map.md](references/api-map.md) for the full list. The ones that bite:
 - `scrn=` is **overloaded**: a small id (e.g. `scrn=100`) is a *screen-type filter*; a large id (e.g. `scrn=100623`) is a *single-image permalink*. Use the value `search.js` hands you.
 - `data-title` means different things per view: on `gameData.php` it's the **UI-element categories** of that screen; on the `set=1` screens grid it's the **game name + link**. `extract-game.js` and `extract-grid.js` handle each correctly.
