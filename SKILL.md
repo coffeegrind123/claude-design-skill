@@ -15,7 +15,7 @@ when_to_use: |
   "design system", "tweakable", "game HUD", "inventory screen", "main
   menu", "logo system", "modernize this site", "image-to-code", "flier",
   "poster", "HTML email", "resume", "3D model", "map", "handoff".
-allowed-tools: Read, Write, Edit, Glob, Grep, WebFetch, WebSearch, Agent, Task, AskUserQuestion, TodoWrite, mcp__browser__*, Bash(cp:*), Bash(mv:*), Bash(rm:*), Bash(mkdir:*), Bash(ls:*), Bash(chromium:*), Bash(google-chrome:*), Bash(playwright:*), Bash(puppeteer:*), Bash(python:*), Bash(python3:*), Bash(node:*), Bash(npx:*), Bash(pip:*), Bash(npm:*), Bash(git:*), Bash(bash:*), Bash(curl:*), Bash(wget:*), Bash(Xvfb:*), Bash(xdpyinfo:*), Bash(pgrep:*), Bash(jq:*), Bash(file:*), Bash(find:*), Bash(grep:*), Bash(sed:*), Bash(awk:*), Bash(cat:*), Bash(wc:*), Bash(head:*), Bash(tail:*), Bash(date:*), Bash(ffmpeg:*), Bash(zip:*), Bash(gh:*)
+allowed-tools: Read, Write, Edit, Glob, Grep, WebFetch, WebSearch, Agent, Task, AskUserQuestion, TodoWrite, mcp__browser__*, Bash(cp:*), Bash(mv:*), Bash(mkdir:*), Bash(ls:*), Bash(chromium:*), Bash(google-chrome:*), Bash(playwright:*), Bash(puppeteer:*), Bash(python:*), Bash(python3:*), Bash(node:*), Bash(npx:*), Bash(pip:*), Bash(npm:*), Bash(git:*), Bash(curl:*), Bash(wget:*), Bash(Xvfb:*), Bash(xdpyinfo:*), Bash(pgrep:*), Bash(jq:*), Bash(file:*), Bash(find:*), Bash(grep:*), Bash(sed:*), Bash(awk:*), Bash(cat:*), Bash(wc:*), Bash(head:*), Bash(tail:*), Bash(date:*), Bash(ffmpeg:*), Bash(zip:*), Bash(gh:*)
 ---
 
 # Claude Design — Expert Designer
