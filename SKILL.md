@@ -1,6 +1,6 @@
 ---
 name: claude-design
-description: "Claude Design (Anthropic Labs) as a Claude Code skill: produce polished visual work (hi-fi designs, interactive prototypes, wireframes, slide decks, documents, fliers, emails, animations, 3D objects, maps, game UIs) as self-contained HTML, working as an expert designer with the user as manager. Follows the product's process: ask, gather design context, show an early draft, present options as labelled rounds, build, verify. Ships 21 workflow guides, export to PPTX/PDF, and a vendored design library (see references/README.md)."
+description: "Claude Design (Anthropic Labs) as a Claude Code skill: produce polished visual work (hi-fi designs, interactive prototypes, wireframes, slide decks, documents, fliers, emails, animations, 3D objects, maps, game UIs) as self-contained HTML, working as an expert designer with the user as manager. Follows the product's process: ask, gather design context, show an early draft, present options as labelled rounds, build, verify. Ships 22 workflow guides, export to PPTX/PDF, and a vendored design library (see references/README.md)."
 when_to_use: |
   Use when the user wants to design, prototype, mock up, wireframe, or
   build slides, a landing page, an interactive demo, marketing
@@ -54,6 +54,17 @@ you don't have.
   `Object.assign(window, {...})`. Pin React and Babel versions exactly
   (`references/authoring/react-babel.md`); no `type="module"` on Babel
   scripts.
+- **Choosing a look is done with keys, not questions.** Fonts, palettes,
+  imagery treatment and layouts are picked by the user cycling them live
+  on the real page (`components/variant-cycle.js`, `live-variants.md`).
+  Never ask the user to pick a font or colour by name in chat.
+- **Check every responsive page at five widths** (390, 600, 820, 1024,
+  1440) with `scripts/render-widths.sh` before showing it. Tablet widths
+  are where navigation disappears and panels shrink.
+- **Feedback users give again and again** is already in the craft files.
+  Build it into the first draft: depth, not flat fills
+  (`craft/depth-and-layering.md`); no `·` separators, ▲/▼ deltas, icons on
+  text buttons or web-style slide/lift hovers (`craft/app-ui-feel.md`).
 - **Never use `scrollIntoView`**; set `scrollTop` / `window.scrollTo`.
 - **Slides and screens are 1-indexed** in speech: "slide 5" is
   `data-screen-label="05"`, never index 4.
@@ -102,15 +113,18 @@ What to cover on new work:
   dashboard, site) with no code attached, ask whether there is code to
   build from. Starting without context is the main source of bad design.
 - **Aesthetic, when nothing is attached.** If there's no design system, no
-  references and no existing files, ask what they want (vibe, audience,
-  colour, type, mood). Don't pick an aesthetic yourself.
+  references and no existing files, ask for the vibe, audience and mood in
+  words. Fonts and colours themselves are chosen by cycling live variants
+  in step 5, not by asking for names.
 - **Variations.** Whether they want options, of what (layout, visuals,
   interaction, copy, motion), and how divergent.
 - **Priorities.** How much they care about flow, copy and visuals.
 - **At least four questions specific to the problem.**
 
 When the answer is a reaction to something visual ("which of these?"),
-build 2–3 real candidates first, render them, and then ask.
+build real candidates first, render them, and then ask. For font, palette,
+imagery and layout, the candidates are live variants the user cycles with
+keys (`live-variants.md`).
 
 **Success criteria**: every open question that changes the build is
 answered, or you said why you skipped asking.
@@ -138,6 +152,7 @@ the structure that makes that output come out right and export cleanly.
 | Work | Guide in `references/claude-design/` |
 |---|---|
 | Any hi-fi design (read first) | `hi-fi-design.md` |
+| Choosing font, palette, imagery or layout | `live-variants.md` (+ `components/variant-cycle.js`) |
 | Several options or explorations | `options.md` |
 | Low-fi exploration, storyboards | `wireframe.md` |
 | No brand to anchor on | `frontend-design.md` |
@@ -168,7 +183,11 @@ taste and critique skills, game UI), start at `references/README.md`.
 
 Start the file with your assumptions, the context you found and your
 design reasoning, with placeholders where the designs will go, and show
-it right away. Build the designs into that same file and show again as
+it right away. For a new look, the draft is 2–3 layout files sharing one
+stylesheet with font, palette and imagery axes, wired to keys
+(`live-variants.md`): F fonts, C colours, B imagery, M layouts. Tell the user
+the keys. When they name a choice, make it the default on load and log it
+(with what they rejected) in `DESIGN.md` Decisions right away. Build the designs into that same file and show again as
 soon as there is something to react to. When the user approves a
 direction, freeze it as a contract and build the rest from it
 (`references/authoring/preview-contract.md`): the approved draft is the
@@ -210,8 +229,11 @@ disk, and uses only approved tokens and components.
 ### 7. Verify
 
 Check the file loads without console errors and renders (headless Chrome
-or the `browser` MCP tools; `toolset-mapping.md`). Audit it against
-`references/craft/llm-ui-smells.md` and fix what it flags. If a contract
+or the `browser` MCP tools; `toolset-mapping.md`). For responsive work,
+run `scripts/render-widths.sh` and check the sheet against the traps in
+`craft/headless-rendering.md` ("Width sweep"). Audit it against
+`references/craft/llm-ui-smells.md` and `references/craft/app-ui-feel.md`
+and fix what they flag. If a contract
 exists, render draft and final at the same sizes and check the
 adherence steps in `preview-contract.md`. With a `DESIGN.md`, run
 `node <this skill's folder>/scripts/design-drift.mjs --design DESIGN.md <file>`
@@ -250,7 +272,14 @@ direction. Defaults once the user has answered:
 - 1–3 fonts, from web-safe or Google Fonts; nothing hard to read. Avoid
   the overused (Inter, Roboto, Arial, Fraunces).
 - Choose a tone (warm, cool, neutral) and tint whites and blacks
-  slightly; keep chroma of whites under 0.02.
+  slightly; keep chroma of whites under 0.02. Offer temperature as a
+  palette variant rather than defaulting to warm.
+- Depth by default for app-like UI: layered surfaces, top highlights,
+  two-part shadows, a lit primary button, grain, moderate rounding
+  (`craft/depth-and-layering.md`). Photos and art behind UI keep their
+  own colour; never recolour them into the palette.
+- Icons from one real set (Phosphor, Lucide), only where the genre puts
+  them; never hand-drawn SVG icons.
 - 0–2 accents in `oklch`, same lightness and chroma, different hue.
   Derive new colours from the palette rather than inventing them.
 - Imagery: subtly striped placeholder boxes with a monospace label of
@@ -324,7 +353,10 @@ MCP tools; images with `curl`), and `Read` the screenshots so you see
 them. Study layout grammar, iconography, state feedback and the art
 style's material language, then build over a backdrop with absolute
 positioning and layered panels. Don't import web tropes the references
-don't use.
+don't use. When a decision rests on convention (icons on buttons, where
+Play sits, how tabs look), verify it across 12–24 games first (Workflow F
+in that file) and record the finding. Menus snap rather than slide
+(`craft/app-ui-feel.md`, "Menu motion").
 
 ## Library
 

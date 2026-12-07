@@ -95,8 +95,8 @@ The same files work with other tools that read DESIGN.md.
 | Path | Contents |
 |---|---|
 | `SKILL.md` | the workflow, rules and design direction |
-| `references/claude-design/` | 21 workflow guides: hi-fi design, options, wireframe, frontend design, interactive prototype, make tweakable, Claude API in prototypes, deck, doc, flier, HTML email, animated video, 3D object, maps, web research, create design system, PPTX (editable / screenshots), PDF, standalone HTML, handoff |
-| `components/` | original web components, plain JS, no build step, work from `file://`: `<ios-frame>` / `<android-frame>` / `<macos-window>` / `<browser-window>`, `<deck-stage>`, `<doc-page>`, `<tweaks-panel>`, `<image-slot>`, `timeline.js`, `<three-d-stage>`. Index: `components/README.md` |
+| `references/claude-design/` | 22 workflow guides: hi-fi design, live variants, options, wireframe, frontend design, interactive prototype, make tweakable, Claude API in prototypes, deck, doc, flier, HTML email, animated video, 3D object, maps, web research, create design system, PPTX (editable / screenshots), PDF, standalone HTML, handoff |
+| `components/` | original web components, plain JS, no build step, work from `file://`: `<ios-frame>` / `<android-frame>` / `<macos-window>` / `<browser-window>`, `<deck-stage>`, `<doc-page>`, `<tweaks-panel>`, `<image-slot>`, `timeline.js`, `<three-d-stage>`, `variant-cycle.js`. Index: `components/README.md` |
 | `references/authoring/` | design memory, preview contract, decks, animation, tweaks, React + Babel, calling Claude from a page, tool mapping |
 | `references/README.md` | the router: brief → guide, recipe, template and craft docs |
 | `scripts/` | `design-drift.mjs`, `vendor.ts` (library refresh) |

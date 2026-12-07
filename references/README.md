@@ -37,6 +37,7 @@ skills for the craft.
 
 | The brief | Read first | Then, as needed |
 |---|---|---|
+| Choosing a font, palette, imagery or layout direction | `claude-design/live-variants.md` (+ `components/variant-cycle.js`) | `craft/depth-and-layering.md`, `craft/headless-rendering.md` (width sweep) |
 | Landing / marketing / company site | `claude-design/frontend-design.md`, `craft/taste-dials.md` | `skills/taste-skill/` (full site pipeline), `design-templates/saas-landing/`, `pricing-page/`, `waitlist-page/`, `skills/frontend-design/`, `skills/copywriting/` |
 | Redesign / polish an existing UI | `craft/redesign-audit.md` | `skills/impeccable/` (`reference/critique.md`, `audit.md`, `polish.md`, `quieter.md`, `bolder.md`), `skills/redesign-skill/` |
 | App UI / dashboard / admin | `claude-design/interactive-prototype.md`, `design-templates/dashboard/` | `live-dashboard/`, `kanban-board/`, `github-dashboard/`, `skills/shadcn-ui/`, `craft/state-coverage.md`, `craft/form-validation.md` |
@@ -59,7 +60,7 @@ skills for the craft.
 | Research-backed content | `claude-design/web-research.md` | — |
 | PDF / single offline file | `claude-design/save-as-pdf.md`, `save-as-standalone-html.md` | `craft/headless-rendering.md` |
 | Hand off to implementation | `claude-design/handoff-to-claude-code.md` | — |
-| Game UI (HUD, inventory, menus) | `game-ui/SKILL.md` | `craft/headless-rendering.md` |
+| Game UI (HUD, inventory, menus, launchers) | `game-ui/SKILL.md` (Workflow F: verify a convention) | `claude-design/live-variants.md`, `craft/depth-and-layering.md`, `craft/app-ui-feel.md` (menu motion), `craft/headless-rendering.md` |
 | Live tweak controls | `claude-design/make-tweakable.md`, `authoring/tweaks-protocol.md` | `design-templates/tweaks/` |
 | React prototype | `authoring/react-babel.md` | `skills/web-artifacts-builder/` |
 | Runtime AI copy in an artifact | `claude-design/claude-api-in-prototypes.md` | `authoring/calling-claude.md` |

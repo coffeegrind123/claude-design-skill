@@ -49,6 +49,8 @@ Skip the round for small follow-ups or when the brief already answers everything
 
 **Presenting several options**, pick one form:
 
+- **Live variants on the real screen** (`live-variants.md`, `components/variant-cycle.js`), the default for font, palette, imagery and layout directions: keys cycle each axis, one key steps through layout files.
+
 - **A single responsive prototype at full size, with a tweaks panel** that switches between variants, when the ask is prototype-like, the options are few, or each is a whole screen. See `references/claude-design/make-tweakable.md`.
 - **An options page** of anchored option cards, when the ask is design-exploration, the options are many, or each is a fragment. See `references/claude-design/options.md`.
 

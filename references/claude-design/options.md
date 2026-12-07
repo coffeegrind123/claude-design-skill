@@ -1,6 +1,6 @@
 # Options page
 
-**When to use:** presenting several design options (or wireframes) side by side across rounds of feedback, so the user can point at any of them by a short id.
+**When to use:** presenting several design options (or wireframes) side by side across rounds of feedback, so the user can point at any of them by a short id. For choosing a whole screen's font, palette, imagery or layout, use `live-variants.md` instead: the user cycles them on the real page with keys.
 
 ## Structure
 
