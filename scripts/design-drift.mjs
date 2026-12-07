@@ -130,7 +130,10 @@ for (const file of opt.files) {
     if (text.length > 4000) { return; }                     // minified library code: not authored design
     const clean = text.replace(/data:[^"')\s]+/g, '').replace(/url\([^)]*\)/g, '');
 
-    for (const [raw] of clean.matchAll(COLOR)) {
+    for (const m of clean.matchAll(COLOR)) {
+      const raw = m[0];
+      // "Player#602496", "Hidden #4117": a tag or number in text, not a colour (a colour follows : , ( = or a quote)
+      if (raw[0] === '#' && /(\w|[A-Za-z] )$/.test(clean.slice(Math.max(0, m.index - 2), m.index))) { continue; }
       const hex = toHex(raw);
       if (!hex || inSystem(hex)) { continue; }
       if (hex === '#ffffff' || hex === '#000000') { add(file, line, 'warn', 'color', raw, 'pure white/black is not a system token'); continue; }
