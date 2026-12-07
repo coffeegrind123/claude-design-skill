@@ -271,9 +271,11 @@ and fix every error (off-system colours and fonts) by using the token or
 by asking to extend the system. Once there are two or more screens, and
 whenever the user says something feels off or inconsistent, run the
 consistency sweep across all of them and their states
-(`references/craft/consistency-sweep.md`, `scripts/consistency-sweep.mjs`):
-snap each outlier to the value its role uses most, keep layouts and
-approved choices, and log the snaps in `DESIGN.md`. On non-trivial work, spawn a
+(`references/craft/consistency-sweep.md`, `scripts/consistency-sweep.mjs`,
+plus `detail-audit.mjs` and `control-audit.mjs` for every control and dialog):
+show the findings as live versions to pick from (`components/pick-versions.html`),
+snap each outlier as picked, keep layouts and approved choices, and log the
+snaps in `DESIGN.md`. On non-trivial work, spawn a
 subagent (`Agent` tool, formerly `Task`) to review the rendered output against
 `references/craft/anti-ai-slop.md` and the smells audit; fix what it
 reports. Skip the reviewer for trivial copy or colour edits.

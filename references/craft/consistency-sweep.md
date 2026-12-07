@@ -43,6 +43,51 @@ The report has six sections:
 Findings are prompts to look, not verdicts. Pressed and selected states, a hero against a
 regular tile, and a dense table against a roomy one may differ on purpose.
 
+## 2b. Measure the details and every control
+
+The role sweep compares text and boxes. Two more passes catch what it misses, and most of the
+drift lives there: single buttons, fields and labels that are a few pixels or one weight off.
+
+```sh
+# targets: [{"id":"home-390","file":"Home.html?tab=x","w":390}, ...]  every state at 1440 AND 390
+node <skill>/scripts/detail-audit.mjs  /tmp/da screens "$(cat targets.json)" --scale 12,13,14,17,20,24,32
+node <skill>/scripts/control-audit.mjs /tmp/ca screens "$(cat targets.json)" screens/styles.css
+```
+
+- **detail-audit** checks each state for: the browser's default scrollbar (it measures the gutter,
+  so a styled `::-webkit-scrollbar` counts), a frosted surface inside another, labels off the
+  centre of equal-width buttons, text cut with "…", text sticking out of its panel, a page that
+  scrolls sideways, row-end buttons and headings off their neighbours' edge, three button styles
+  in one group, icons on text buttons, sizes off the type scale, phone tap targets under 32px (a
+  control inside a `<label>` counts the label), invisible controls taking room, and overlapping
+  text. It skips what is meant to overlap or clip: fixed and sticky layers, content clipped by a
+  scroller, carousels (`--carousel`), placeholders behind art (`--placeholder`), and anything in
+  `--ignore` (logos, the variant HUD). Pass `--panel`, `--tabs`, `--btn`, `--menu`, `--icon` when
+  the project's class names differ from the defaults.
+- **control-audit** lists every control (buttons, links styled as buttons, fields, dropdowns,
+  chips, badges, tags, switches) on every state **and in every hidden dialog** (each opened in
+  turn), groups them by kind (tag + the classes the shared stylesheet defines + the parent's),
+  and lists each look of a kind: height, side padding, corner, text size / weight / case, border,
+  width when icon-only. Phone and desktop are compared separately. `all.json` has every control
+  with its local classes and fill; group it by family (lit pill, outlined pill, flat rectangle,
+  icon) to catch a **local one-off that imitates a system part** with different numbers (a
+  hand-made join bar beside the system's main button), and **pairs that should match** (a field
+  and the button beside it, a message box and its Send).
+
+Same-kind differences are rarely all the drift: also compare across kinds that play one role on
+different screens (every main action button, every message box, every small dropdown).
+
+## 2c. Show the findings as live versions
+
+Don't describe a finding and ask; show it. `components/pick-versions.html` is the review page:
+each finding drawn once per version in frames that load the project's real stylesheets ("Now"
+first, then the snaps, the recommended one marked), click to pick, and a JSON of the picks at
+the end for the user to paste back. Build each frame from the system's own classes, add a small
+"where" caption per sample, and draw phone-only findings at 390. Render the page and check that
+every version actually differs (a version's CSS loses to a more specific system rule unless you
+raise it). Apply the JSON, re-run both audits, and log the picks in `DESIGN.md` Decisions; a pick
+that contradicts an approved decision is kept out and named to the user.
+
 ## 3. Decide each finding
 
 For each one, pick one of three outcomes:
@@ -130,3 +175,5 @@ In `DESIGN.md`:
 - It compares; it doesn't know the design system's scale. Run `design-drift.mjs` for off-system
   values.
 - It measures one viewport per run; run it at phone width too.
+- Hidden dialogs and tabs are measured only by `control-audit` (dialogs) and the text pass;
+  list query states for the rest.

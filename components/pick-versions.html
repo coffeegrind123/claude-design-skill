@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sweep: pick the versions</title>
+<!-- Pick-a-version review page (see pick-versions.md). Copy next to the project's screens, point SYS at the
+     project's own stylesheets, replace ITEMS with the findings. Each finding is drawn live once per version in a
+     frame that loads the real stylesheets, so a 390px frame gets the phone rules. Click a version to pick it; the
+     JSON at the end is what the user pastes back. -->
+<style>
+:root { --pv-bg:#111; --pv-panel:#1b1b1b; --pv-line:#3a3a3a; --pv-ink:#eee; --pv-ink-2:#bbb; --pv-ink-3:#888; --pv-ac:#8bd; }
+body { margin:0; background:var(--pv-bg); color:var(--pv-ink); font:14px/1.45 system-ui, sans-serif; }
+.doc { max-width:1500px; margin:0 auto; padding:40px 24px 60px; display:grid; gap:26px; }
+.doc h1 { font-size:32px; margin:0; } .doc header p { color:var(--pv-ink-2); max-width:80ch; margin:6px 0 0; }
+.grp > h2 { font-size:17px; margin:10px 0 12px; }
+.it { border-radius:16px; padding:18px 20px 20px; display:grid; gap:12px; margin-bottom:16px; background:var(--pv-panel); border:1px solid var(--pv-line); }
+.it h3 { font-size:17px; margin:0; } .it p { color:var(--pv-ink-2); max-width:90ch; margin:0; }
+.vars { display:flex; flex-wrap:wrap; gap:14px; align-items:flex-start; }
+.var { display:grid; gap:8px; padding:10px; border-radius:12px; cursor:pointer; border:2px solid var(--pv-line); }
+.var:hover { border-color:var(--pv-ink-3); } .var.on { border-color:var(--pv-ac); }
+.var .lab { display:flex; justify-content:space-between; gap:10px; font-size:13px; font-weight:700; } .var .lab small { font-weight:400; color:var(--pv-ink-3); }
+.var .rec { color:var(--pv-ac); font-weight:600; font-size:12px; }
+.var iframe { display:block; border:0; border-radius:8px; pointer-events:none; }
+.var.live iframe { pointer-events:auto; }
+.var .vd { font-size:12px; color:var(--pv-ink-3); max-width:var(--w); }
+.out { border-radius:16px; padding:18px 20px; display:grid; gap:10px; background:var(--pv-panel); border:1px solid var(--pv-line); }
+.out pre { margin:0; padding:14px 16px; border-radius:8px; background:var(--pv-bg); font:13px/1.5 ui-monospace, monospace; white-space:pre-wrap; }
+.out .row { display:flex; gap:10px; align-items:center; } .out .row span { flex:1; color:var(--pv-ink-3); }
+.out button { font:inherit; padding:8px 14px; border-radius:999px; border:1px solid var(--pv-line); background:none; color:var(--pv-ink); cursor:pointer; }
+</style>
+</head>
+<body>
+<main class="doc">
+  <header>
+    <h1>Sweep: pick the versions</h1>
+    <p>Each finding drawn live from the real stylesheet, once per version. "Now" is how it looks today. Click the version you want; frames marked "try it" can be used after you pick them. When you are done, copy the JSON at the end and paste it back.</p>
+  </header>
+  <div id="items"></div>
+  <section class="out"><h2 style="font-size:17px;margin:0">Your picks</h2><pre id="json"></pre><div class="row"><span id="cnt"></span><button id="reset">Clear</button><button id="copy">Copy JSON</button></div></section>
+</main>
+<script>
+// The project's stylesheets, relative to this file; every frame loads them in this order.
+var SYS = ['styles.css'];
+// Styles every frame gets after the system ones (frame padding, a label style for "where" captions).
+var FRAME = 'body { padding:14px; } .w { display:block; font-size:12px; opacity:.7; }';
+// One entry per finding. g: group heading; id: key in the JSON; t / p: title and what was measured, where;
+// w / h: frame size (390 for phone rules); live: 1 when the frame should be usable after picking;
+// html: the part, built from the system's own classes; v: [key, label, note, css for this version, recommended?].
+// A version's css loads AFTER html, so it wins ties with styles inside html; raise specificity to beat system rules.
+var ITEMS = [
+ { g: 'Buttons', id: 'K1', t: 'Example: one button, two heights', p: 'The save button is 40px on Settings and 44px everywhere else.', w: 420, h: 110,
+   html: '<span class="w">Settings</span><button class="btn primary ex">Save</button>',
+   v: [['now', 'Now', '', '.ex { height:40px; }'], ['A', '44 everywhere', '', '', 1]] }
+];
+var KEY = 'pick-versions:' + location.pathname, picks = {};
+try { picks = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { picks = {}; }
+function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+var base = location.href.replace(/[^/]*$/, ''), links = SYS.map(function (h) { return '<link rel="stylesheet" href="' + h + '">'; }).join('');
+var host = document.getElementById('items'), lastG = '';
+ITEMS.forEach(function (it) {
+  if (it.g !== lastG) { host.insertAdjacentHTML('beforeend', '<section class="grp"><h2>' + esc(it.g) + '</h2></section>'); lastG = it.g; }
+  var art = document.createElement('article'); art.className = 'it'; art.id = it.id;
+  art.innerHTML = '<h3>' + esc(it.id) + '. ' + esc(it.t) + '</h3><p>' + esc(it.p) + '</p><div class="vars"></div>';
+  host.lastElementChild.appendChild(art);
+  it.v.forEach(function (v) {
+    var box = document.createElement('div'); box.className = 'var' + (it.live ? ' live' : ''); box.dataset.id = it.id; box.dataset.v = v[0]; box.style.setProperty('--w', it.w + 'px');
+    box.innerHTML = '<div class="lab"><span>' + esc(v[1]) + (v[4] ? ' <span class="rec">Recommended</span>' : '') + '</span>' + (it.live ? '<small>try it</small>' : '') + '</div>';
+    var f = document.createElement('iframe'); f.width = it.w; f.height = it.h; f.title = it.id + ' ' + v[1];
+    f.srcdoc = '<!DOCTYPE html><html><head><base href="' + base + '">' + links + '<style>' + FRAME + '</style></head><body>' + it.html + '<style>' + v[3] + '</style></body></html>';
+    box.appendChild(f);
+    if (v[2]) { box.insertAdjacentHTML('beforeend', '<span class="vd">' + esc(v[2]) + '</span>'); }
+    box.addEventListener('click', function () { picks[it.id] = v[0]; save(); });
+    art.querySelector('.vars').appendChild(box);
+  });
+});
+function save() {
+  localStorage.setItem(KEY, JSON.stringify(picks));
+  document.querySelectorAll('.var').forEach(function (b) { b.classList.toggle('on', picks[b.dataset.id] === b.dataset.v); });
+  var out = {}; ITEMS.forEach(function (it) { out[it.id] = picks[it.id] || null; });
+  document.getElementById('json').textContent = JSON.stringify(out, null, 1);
+  document.getElementById('cnt').textContent = Object.keys(picks).length + ' of ' + ITEMS.length + ' picked';
+}
+document.getElementById('reset').onclick = function () { picks = {}; save(); };
+document.getElementById('copy').onclick = function () { var t = document.getElementById('json').textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { document.getElementById('copy').textContent = 'Copied'; }, function () { window.prompt('Copy this:', t); }); };
+save();
+</script>
+</body>
+</html>
