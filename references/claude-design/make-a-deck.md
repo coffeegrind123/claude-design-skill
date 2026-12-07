@@ -21,8 +21,10 @@ Canvas is **1920×1080 (16:9)**. Scaling, letterboxing, keyboard/tap navigation,
 **Preferred: `<deck-stage>`.** Copy it next to the deck:
 
 ```bash
-cp starter-components/deck-stage.js <project>/deck-stage.js
+cp <skill>/components/deck-stage.js <project>/deck-stage.js
 ```
+
+`<skill>` is this skill's own folder; the full API is in `components/deck-stage.md`.
 
 ```html
 <style>deck-stage:not(:defined){visibility:hidden}</style>
@@ -36,13 +38,15 @@ cp starter-components/deck-stage.js <project>/deck-stage.js
 
 - Plain JS web component; load with an ordinary `<script src>`, not Babel.
 - Each direct child is one slide. The stage absolutely positions and sizes every slide: **never set `position`, `inset`, `width` or `height` on the `<section>`s.**
-- It tags each slide with `data-screen-label="NN Label"` (1-indexed), posts `{slideIndexChanged: N}` to the parent window, fires a `slidechange` event, and prints one slide per page.
-- `document.querySelector('deck-stage').goTo(n)` navigates (0-indexed). A `#N` URL hash opens slide N (1-indexed).
+- It tags each slide with `data-screen-label="NN Label"` (1-indexed), fires a `slidechange` event (and, inside an iframe, posts `{slideIndexChanged: N}` to the parent), and prints one slide per page at the canvas size.
+- Slides default to dark text on white; give them your own `background` and `color`.
+- `document.querySelector('deck-stage').goTo(n)` navigates (0-indexed). A `#N` URL hash opens slide N (1-indexed) and stays in step as slides change; without a hash, a reload returns to the last slide viewed (saved in `localStorage`).
+- A slide rail shows on the left by default; add `no-rail` for a clean presenting view. There is no fullscreen key: the browser's F11 does it.
 - The `noscale` attribute renders at authored size with no rail; the export recipes rely on it.
-- Speaker notes: a per-slide `data-speaker-notes="…"` attribute, or a `<script type="application/json" id="speaker-notes">["…","…"]</script>` array. Add notes only when asked.
+- Speaker notes: a per-slide `data-speaker-notes="…"` attribute, or a `<script type="application/json" id="speaker-notes">["…","…"]</script>` array. Add notes only when asked. Pressing `n` opens a notes window that follows the deck.
 - Entrance motion: the element's resting style is its finished, visible look; the keyframes start from hidden. Gate them on `[data-deck-active]` inside `@media (prefers-reduced-motion: no-preference)`, so printed pages and reduced-motion users still get the content.
 
-**Fallback when `starter-components/` is absent** (it is local-only): `references/design-templates/html-ppt/assets/runtime.js` plus `assets/base.css`. Its API is different, not a drop-in:
+**Alternative: the html-ppt runtime**, only when the user wants its themes, presenter window or viewport-sized slides: `references/design-templates/html-ppt/assets/runtime.js` plus `assets/base.css`. Its API is different, not a drop-in:
 
 | | `<deck-stage>` | html-ppt `runtime.js` |
 |---|---|---|
@@ -53,7 +57,7 @@ cp starter-components/deck-stage.js <project>/deck-stage.js
 | Notes | `data-speaker-notes` / `#speaker-notes` JSON | `<aside class="notes">` inside each slide |
 | Print | one 1920×1080 page per slide | one viewport-height page per slide; you supply `@page` size |
 
-Because the fallback has no fixed canvas, size type in `px` against a 1920×1080 window and test at that window size. See `references/authoring/slide-decks.md` and the html-ppt `references/` docs for its themes and layouts.
+Because html-ppt has no fixed canvas, size type in `px` against a 1920×1080 window and test at that window size. See `references/authoring/slide-decks.md` and the html-ppt `references/` docs for its themes and layouts.
 
 ## Write slides as static HTML
 

@@ -7,8 +7,10 @@
 Copy the document shell and build the flier as **one explicitly paginated page**:
 
 ```bash
-cp starter-components/doc-page.js <project>/doc-page.js
+cp <skill>/components/doc-page.js <project>/doc-page.js
 ```
+
+`<skill>` is this skill's own folder; the full API is in `components/doc-page.md`.
 
 ```html
 <style>doc-page:not(:defined){visibility:hidden}</style>
@@ -19,7 +21,7 @@ cp starter-components/doc-page.js <project>/doc-page.js
 ```
 
 - Page size, breaks, the grey on-screen backdrop (dropped when printing) and every other bit of print geometry come from the component. Don't write an `@page` rule, a body background or hard-coded paper dimensions, and don't set `width`/`height` on the `.page` itself.
-- The page prints as a **fixed, full-bleed box with overflow hidden**: Letter by default, A4 with `size="a4"`, or whatever paper the user picks in their print dialog. Content outside the box is **clipped**, never moved to a second page. Design it to fill the box and fit both Letter and A4 without anything overlapping. A4 is narrower and taller than Letter.
+- The page prints as a **fixed, full-bleed box with overflow hidden**: Letter by default, A4 with `size="a4"`. The component pins that size in the print CSS, so the paper picked in a print dialog does not change it. Content outside the box is **clipped**, never moved to a second page. Design it to fill the box and fit both Letter and A4 without anything overlapping. A4 is narrower and taller than Letter.
 - Full-bleed means the flier owns its own margins: hold all content inside a safe area inset by **4% or more of the sheet** on each side.
 - **Skip `vh`/`vw`**: they measure the browser window, which has nothing to do with paper. The `.page` is a size container, so size type and spacing in container units: `cqh`/`cqw`, `cqmin`.
 - The print preview must show exactly **one** page.
@@ -54,9 +56,9 @@ Treat this as a shape to start from, not a style to copy. The look comes from th
 - Check it in grayscale (many fliers get photocopied): the colours must still separate. A quick way is a copy with `html { filter: grayscale(1) }`, rendered and read.
 - Give the user the absolute paths of the HTML and the PDF.
 
-## Fallback when `starter-components/` is absent
+## Without JavaScript
 
-A plain fixed page that you size yourself:
+Only when the user wants a file with no script at all: a plain fixed page that you size yourself.
 
 ```css
 @page { size: letter; margin: 0; }          /* A4: size: A4 and 210mm × 297mm below */

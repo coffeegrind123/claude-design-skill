@@ -17,68 +17,63 @@
 
 ## Building it
 
-Keep every default in one JSON block between markers, so the values can be read back and frozen later:
+Use `<tweaks-panel>`, which ships with the skill:
 
-```js
-const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
-  "accent": "#c2552d",
-  "layout": "split",
-  "showPromo": true,
-  "headline": "Pay in one step"
-}/*EDITMODE-END*/;
+```bash
+cp <skill>/components/tweaks-panel.js <project>/tweaks-panel.js
 ```
 
-The block must be valid JSON (double-quoted keys and strings).
+`<skill>` is this skill's own folder; the full API is in `components/tweaks-panel.md`. It is plain JavaScript, loaded with an ordinary `<script src>`, so it works from disk in any page, React or not.
 
-**With the starter.** `cp starter-components/tweaks-panel.jsx` into the project and paste its contents into an inline `<script type="text/babel">` placed after React and Babel and before the app script (Babel cannot fetch `src` files from `file://`). It provides `useTweaks(defaults)` returning `[values, setTweak]`, the `TweaksPanel` shell, and controls `TweakSection`, `TweakRow`, `TweakSlider`, `TweakToggle`, `TweakRadio`, `TweakSelect`, `TweakText`, `TweakNumber`, `TweakColor`, `TweakButton`. Build a custom control inside the panel when none of these fit.
+What the panel already does, so don't build it: it stays hidden until `t` is pressed (or the page is opened with `?tweaks`), so the design looks final by default; it applies each value as it changes; it saves only the values that differ from the defaults to `localStorage` and restores them on load, before the panel is opened; it has Reset, drag-to-move, and a native control per type (`<tweak-color>` swatches or palettes, `<tweak-select>` as a segmented control for up to three short options and a select above that, `<tweak-range>`, `<tweak-toggle>`, `<tweak-text>`).
 
-The starter expects an outer editor to open it and to store edits, and a page opened from disk has neither. Add both yourself:
+How a value reaches the design depends on the control's `name`:
+- a name starting with `--` becomes a CSS custom property on `:root`;
+- any other name becomes a `data-*` attribute on `<html>` (`showPromo` → `data-show-promo`; a toggle adds or removes the bare attribute).
 
-```jsx
-const STORE = 'tweaks:checkout';
-const saved = JSON.parse(localStorage.getItem(STORE) || '{}');
-const START = { ...TWEAK_DEFAULTS, ...saved };
+So drive styling through custom properties and `[data-…]` selectors, and one value change restyles everything that depends on it.
 
-// setTweak fires a 'tweakchange' event with the changed keys; keep them.
-window.addEventListener('tweakchange', (e) => {
-  const prev = JSON.parse(localStorage.getItem(STORE) || '{}');
-  localStorage.setItem(STORE, JSON.stringify({ ...prev, ...e.detail }));
-});
+Keep every default in one JSON block between markers, keyed by the control names, and hand it to the panel, so the values can be read back and frozen later:
 
-// The panel opens on a window message. Open it with "t" or ?tweaks in the URL.
-const openTweaks = () => window.postMessage({ type: '__activate_edit_mode' }, '*');
-document.addEventListener('keydown', (e) => {
-  if (e.key === 't' && !e.target.closest('input, textarea, select')) openTweaks();
-});
-if (new URLSearchParams(location.search).has('tweaks')) setTimeout(openTweaks, 0);
+```html
+<tweaks-panel storage-key="checkout">
+  <tweak-color  name="--accent" label="Accent" options="#c2552d,#2b5fb8,#227a52,#6b4fd6"></tweak-color>
+  <tweak-select name="layout" options="split,stacked"></tweak-select>
+  <tweak-toggle name="showPromo" label="Promo banner"></tweak-toggle>
+  <tweak-text   name="headline"></tweak-text>
+</tweaks-panel>
+<script src="tweaks-panel.js"></script>
+<script>
+  const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+    "--accent": "#c2552d",
+    "layout": "split",
+    "showPromo": true,
+    "headline": "Pay in one step"
+  }/*EDITMODE-END*/;
+  document.querySelector('tweaks-panel').defaults = TWEAK_DEFAULTS;
 
-function App() {
-  const [t, setTweak] = useTweaks(START);
-  return (
-    <main style={{ '--accent': t.accent }} data-layout={t.layout}>
-      <h1>{t.headline}</h1>
-      {t.showPromo && <PromoBanner />}
-      <TweaksPanel>
-        <TweakColor label="Accent" value={t.accent}
-          options={['#c2552d', '#2b5fb8', '#227a52', '#6b4fd6']}
-          onChange={(v) => setTweak('accent', v)} />
-        <TweakRadio label="Layout" value={t.layout} options={['split', 'stacked']}
-          onChange={(v) => setTweak('layout', v)} />
-        <TweakToggle label="Promo banner" value={t.showPromo}
-          onChange={(v) => setTweak('showPromo', v)} />
-        <TweakText label="Headline" value={t.headline}
-          onChange={(v) => setTweak('headline', v)} />
-      </TweaksPanel>
-    </main>
-  );
-}
+  // Copy text has no CSS hook: put it into the page on every change.
+  addEventListener('tweakchange', (e) => {
+    document.querySelector('h1').textContent = e.detail.values.headline;
+  });
+</script>
+<style>
+  .cta { background: var(--accent); }
+  html[data-layout="stacked"] .checkout { grid-template-columns: 1fr; }
+  html:not([data-show-promo]) .promo { display: none; }
+</style>
 ```
 
-Drive styling through CSS custom properties and data attributes as above, so one value change restyles everything that depends on it.
+The block must be valid JSON (double-quoted keys and strings). Saved choices win over it; Reset returns to it.
 
-**Without the starter** (folder absent, or a page without React): build the pill and panel by hand following `references/authoring/tweaks-protocol.md`: same EDITMODE block, values applied as CSS custom properties, persisted to `localStorage`, hidden when off.
+What is left for you:
+- Pick the controls and give each colour control `options` (swatches or `#bg/#fg/#accent` palettes). Without `options`, `<tweak-color>` falls back to a free colour picker, which this guide rules out.
+- Wire anything CSS can't reach (copy text, a chart's data, a React prop) from the `tweakchange` event, whose `detail.values` holds every current value. It fires once at start-up (`reason: 'init'`, after the page's `load` event) and on every change, so one listener covers both.
+- Give the panel a `storage-key` unique to the page when several pages share a path.
+- In a React page, put `<tweaks-panel>` in the static HTML outside the React root and read values with the small `useTweakValues()` hook in `components/tweaks-panel.md`, which listens for `tweakchange` and calls `setTweak`.
+- Build a custom control only when none of the five types fits; set its value with `panel.setTweak(name, value)` so it persists like the others.
 
 ## Hand-over
 
-- Tell the user how to open the panel (the key and the `?tweaks` URL) and list each control in one line.
-- When the user settles on values, those become the new defaults: update the EDITMODE block, and record them in the preview contract (`references/authoring/preview-contract.md`, "Tokens").
+- Tell the user how to open the panel (`t`, or the `?tweaks` URL) and list each control in one line.
+- When the user settles on values, those become the new defaults: read them back (`panel.getTweaks()`, or the `tweaks:<storage-key>` entry in `localStorage`), update the EDITMODE block, and record them in the preview contract (`references/authoring/preview-contract.md`, "Tokens").

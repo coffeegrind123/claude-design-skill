@@ -20,7 +20,7 @@ Polished work grows out of an existing product, not a blank page. Building a who
 - If nothing turns up, ask for it: a path to their codebase, a GitHub repo (`gh`), screenshots of the current UI, or another project to match. Design-tool files cannot be opened here; ask for PNG/SVG exports instead.
 - Some products span more than one system (marketing site plus app, say). Collect all of them.
 - Reuse real assets: copy icons, fonts, images and stylesheets the product already ships rather than redrawing them.
-- For frames and scaffolding, `cp` from `starter-components/`: `ios-frame.jsx`, `android-frame.jsx`, `macos-window.jsx`, `browser-window.jsx`, `deck-stage.js`, `image-slot.js`, `tweaks-panel.jsx`. The folder may be absent; then build a simple CSS bezel or window chrome yourself, and use `references/authoring/tweaks-protocol.md` for tweaks. A `.jsx` starter must be pasted inline into a `<script type="text/babel">` block: Babel fetches `src` files over XHR, which Chrome blocks for `file://` pages.
+- For frames and scaffolding, `cp` from the skill's `components/` folder (`cp <skill>/components/<file> <project>/`; index in `components/README.md`): `device-frames.js` (`<ios-frame>`, `<android-frame>`, `<macos-window>`, `<browser-window>`), `deck-stage.js`, `image-slot.js`, `tweaks-panel.js`. All are plain JavaScript loaded with an ordinary `<script src>`, so they work from `file://`, with or without React.
 
 ## The preview is the contract
 
@@ -56,7 +56,7 @@ When the user asks for more variations later, add them to the existing file (new
 
 ## Placeholders beat bad attempts
 
-When an icon, image, logo or component is missing, draw a clear placeholder (a labelled box, `starter-components/image-slot.js` if present) and ask for the real material. A weak imitation looks worse than an honest gap. You cannot generate images; say so if the user seems to expect it, and call any SVG you draw a sketch or diagram.
+When an icon, image, logo or component is missing, draw a clear placeholder (a labelled box, or `<image-slot>` from `components/image-slot.js`, which lets the user drop the real image in and keeps it across reloads in that browser; the file itself doesn't change, so for the deliverable copy the image into the project and set it as `src`, with `locked`) and ask for the real material. A weak imitation looks worse than an honest gap. You cannot generate images; say so if the user seems to expect it, and call any SVG you draw a sketch or diagram.
 
 ## Craft rules
 

@@ -13,8 +13,8 @@ discipline and maps every hosted mechanism onto Claude Code's own tools.
 | Inline-styles-only rule (exists so the host can stream paint) | Not required. Use a `<style>` block with CSS custom properties for tokens; keep tokens in one place so a preview contract can be diffed. |
 | `{{ hole }}` templates, `<sc-for>`, `<sc-if>`, `DCLogic` | Plain DOM, or React 18 + Babel standalone for stateful prototypes (`react-babel.md`). |
 | `<dc-import>` child components | Split into separate files only when the user asks for reusable parts; otherwise one file. |
-| `<x-import>` of a starter component | Web components (`.js`): a normal `<script src>` next to the page; works from `file://`. JSX: paste the component into an inline `<script type="text/babel">` block, because Babel's `src` fetch is blocked on `file://` (CORS) and fails silently; `src=` works only when the folder is served over http. See `references/claude-design/starter-components.md`. |
-| Host Tweaks overlay (props with editors) | An in-page tweaks panel: the `tweaks-panel.jsx` starter when present, else `tweaks-protocol.md`. |
+| `<x-import>` of a starter component | The skill's own component (`components/`), loaded with a normal `<script src>` next to the page; all are plain JS and work from `file://`. For your own JSX files, note Babel's `src` fetch is blocked on `file://`: paste them inline into `<script type="text/babel">`. See `components/README.md`. |
+| Host Tweaks overlay (props with editors) | An in-page tweaks panel: `components/tweaks-panel.js` (`references/claude-design/make-tweakable.md`). |
 | Canvas mode (`design_doc_mode`, host pan/zoom) | A wide page the user scrolls; `options.md` gives the layout. |
 | `support.js`, comment anchors, `<mentioned-element>`, edit-override styles | Do not exist. Ignore any instruction about them. |
 
@@ -30,7 +30,7 @@ discipline and maps every hosted mechanism onto Claude Code's own tools.
 | `update_todos` | `TodoWrite` |
 | `ask_user` | `AskUserQuestion`: up to 4 questions per call, 2–4 options each; "Other" is added automatically. Ask a full opening round in 1–3 calls. For "which of these candidates", build the candidates as files, render them, then ask. |
 | `read_skill_prompt` | `Read` the matching `references/claude-design/<name>.md` |
-| `copy_starter_component` | `cp` from this skill's `starter-components/` folder into the project (see `starter-components.md`); when the folder is absent, use the fallback named there |
+| `copy_starter_component` | `cp` from this skill's `components/` folder into the project (see `components/README.md`) |
 | `show_to_user`, `show_html` | Give the absolute path, and render it to PNG and `Read` the PNG so the user sees it in the conversation |
 | `save_screenshot`, `multi_screenshot`, `screenshot`, `snapshot_element` | Headless Chrome, following `references/craft/headless-rendering.md`; or the `browser` MCP tools (`navigate` to `file://…`, `screenshot`) when connected |
 | `eval_js`, `eval_js_user_view`, `get_webview_logs` | Headless Chrome with `--enable-logging=stderr --v=0`, or the `browser` MCP `execute_javascript`; read console errors from its output |

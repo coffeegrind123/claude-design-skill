@@ -6,14 +6,14 @@ The deliverable is one self-contained `.html` file that survives real mail clien
 
 ## Layout and styling
 
-- Lay out with nested tables, each one `<table role="presentation" cellpadding="0" cellspacing="0" border="0">`. Never flexbox, grid, floats or positioning. One centred wrapper table, at most 600px wide, single column; rows stacked vertically break far less often than columns placed next to each other.
+- Lay out with nested tables, each one `<table role="presentation" border="0" cellspacing="0" cellpadding="0">`. Never flexbox, grid, floats or positioning. One centred wrapper table, at most 600px wide, single column; rows stacked vertically break far less often than columns placed next to each other.
 - Put each style inline, on the element it affects. A `<style>` block in `<head>` may carry only what cannot be inlined (media queries, dark-mode adjustments), and some clients discard that block, so the message has to look right with inline styles only.
 - No JavaScript (every client strips it), no external stylesheets, no web fonts. Stick to fonts every client has: Arial, Helvetica, Georgia, Verdana, Tahoma or `'Courier New'`, with a generic family at the end of each stack.
 - Make the visual design from coloured cells, borders, spacer cells and type, not images. Local project files won't exist for recipients, and nothing here hosts images. When a picture is unavoidable, put in a clearly labelled placeholder cell carrying alt text, and ask the user to point it at an image hosted on `https://` before the send.
 - Make buttons bulletproof: the colour and rounding live on a padded `<td>` (`bgcolor` plus inline `border-radius`), and the `<a>` inside is `display:block` with its own inline colour. Never an image button, never a styled `<button>`.
 
 ```html
-<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center">
+<table role="presentation" border="0" cellspacing="0" cellpadding="0" align="center">
   <tr>
     <td bgcolor="#1f5f4a" style="border-radius:6px;">
       <a href="https://example.com/start" style="display:block;padding:14px 28px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:20px;color:#ffffff;text-decoration:none;font-weight:bold;">Get started</a>

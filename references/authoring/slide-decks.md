@@ -1,14 +1,14 @@
 # Slide decks
 
 Follow `references/claude-design/make-a-deck.md`. The deck shell is the
-`<deck-stage>` web component from `starter-components/deck-stage.js`
+`<deck-stage>` web component from the skill's `components/deck-stage.js`
 (scaling, keyboard navigation, slide counter, thumbnail rail, speaker
 notes, one page per slide in print; each slide a direct child
-`<section>`). When `starter-components/` is absent, use
-`references/design-templates/html-ppt/assets/runtime.js` instead: a
+`<section>`; reference in `components/deck-stage.md`). The html-ppt
+library's `references/design-templates/html-ppt/assets/runtime.js` is a
 different contract (`.deck > section.slide`, viewport-sized slides, `#/N`
-deep links, `<aside class="notes">`), detailed in
-`references/claude-design/starter-components.md`.
+deep links, `<aside class="notes">`); use it only with the html-ppt
+themes and templates built for it.
 
 For decks and multi-screen prototypes, add `data-screen-label="01
 Title"`, `data-screen-label="02 Agenda"`, etc. on each slide / screen

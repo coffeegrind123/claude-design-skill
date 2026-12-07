@@ -13,8 +13,10 @@ One continuous text that the printer splits across ordinary Letter or A4 sheets:
 Copy the shell and write the whole document as ordinary HTML inside it:
 
 ```bash
-cp starter-components/doc-page.js <project>/doc-page.js
+cp <skill>/components/doc-page.js <project>/doc-page.js
 ```
+
+`<skill>` is this skill's own folder; the full API is in `components/doc-page.md`.
 
 ```html
 <!DOCTYPE html>
@@ -45,13 +47,13 @@ Print rules for flowing content:
 - **Forced breaks:** only where a new page is mandatory, such as an appendix or chapter, via `break-before: page`.
 - **Unsplittable blocks:** callouts, stat tiles and cards you invent go in a `break-inside: avoid` rule, and none may be taller than a page. Built in already: headings stay attached to the next block; figures, code and table rows don't split; `p` and `li` get orphan/widow control. Give your own text containers the same `orphans: 3; widows: 3`.
 - **Long tables** get a `<thead>`, which repeats on every printed page.
-- **Avoid `position: fixed`/`sticky` and `vh`/`vw`.** A fixed element repeats on each sheet, and viewport heights mean nothing on paper. Running headers and footers go in the component's slots: `<div slot="header">…</div>`, `<div slot="footer">…</div>`.
+- **Avoid `position: fixed`/`sticky` and `vh`/`vw`.** A fixed element repeats on each sheet, and viewport heights mean nothing on paper. Running headers and footers go in the component's slots: `<div slot="header">…</div>`, `<div slot="footer">…</div>`. They repeat unchanged on every printed page (verified in Chrome; Safari may skip repeats), so no page numbers or "page X of Y": browsers can't put a page counter into HTML content. A header taller than the margin enlarges the margin rather than overlapping the text.
 
 ### Fixed sheet
 
 Exactly one page, at a set size, filled edge to edge: poster, infographic, social graphic, certificate.
 
-- **No starter needed.** Build at the true pixel size with an explicit `width` (and `height` when fixed) in px on the top-level element.
+- **No component needed.** Build at the true pixel size with an explicit `width` (and `height` when fixed) in px on the top-level element.
 - To print it at exactly that size, add `@page { size: <W>px <H>px; margin: 0; }` and `html, body { margin: 0; }`. Standalone, nothing else sizes the PDF page for you.
 - To print on Letter or A4 paper, or at a physical size like 18×24 in, use the `<doc-page>` options in `references/claude-design/save-as-pdf.md` (`width`/`height`, or `content-width`/`content-height` to scale onto a sheet).
 - If the size or medium is unclear, ask in plain terms before choosing dimensions.
@@ -72,9 +74,9 @@ A document with a set number of designed pages (two-page brochure, one-page rés
 - Render to PNG with headless Chrome (`references/craft/headless-rendering.md`) and `Read` it. Give the user the absolute path.
 - For a PDF, follow `references/claude-design/save-as-pdf.md`. A doc already built on `<doc-page>` needs only the mechanical print copy there, not a rebuild.
 
-## Fallback when `starter-components/` is absent
+## Without JavaScript
 
-Plain HTML with print CSS. Here, and only here, you write the `@page` rule yourself:
+Only when the user wants a file with no script at all: plain HTML with print CSS. Here, and only here, you write the `@page` rule yourself:
 
 ```css
 @page { size: letter; margin: 0.75in; }

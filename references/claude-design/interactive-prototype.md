@@ -19,7 +19,7 @@ The prototype should feel like the real product in use:
 - One self-contained HTML file using React 18 + Babel standalone with the pinned tags in `references/authoring/react-babel.md`. It must run when opened from disk.
 - Seed believable sample data in a constant at the top of the script; avoid "Item 1, Item 2".
 - Persist state that the user would expect to survive a reload (`localStorage`), and offer a small reset control.
-- Device or window chrome: `cp` the matching starter (`starter-components/ios-frame.jsx`, `android-frame.jsx`, `macos-window.jsx`, `browser-window.jsx`) and paste its contents into an inline `<script type="text/babel">` block; Babel loads `src` files over XHR, which Chrome blocks on `file://`. If the folder is absent, draw a simple CSS bezel (rounded frame, status bar, home indicator) instead.
+- Device or window chrome: `cp <skill>/components/device-frames.js <project>/` (`<skill>` is this skill's folder) and load it with a plain `<script src="device-frames.js">`, not Babel. It defines `<ios-frame>`, `<android-frame>`, `<macos-window>` and `<browser-window>`; put the React root inside one (`<ios-frame><div id="root"></div></ios-frame>`) and render into it as usual. The frame's content area scrolls; `keyboard` shows a working on-screen keyboard, `dark` a dark variant. Attributes and styling hooks: `components/device-frames.md`.
 - If the user wants live controls for variants, add a tweaks panel (`references/claude-design/make-tweakable.md`). If the prototype needs to call a model, see `references/claude-design/claude-api-in-prototypes.md`.
 - Follow the process in `references/claude-design/hi-fi-design.md`: design context first, an approved preview before the full build (`references/authoring/preview-contract.md`).
 

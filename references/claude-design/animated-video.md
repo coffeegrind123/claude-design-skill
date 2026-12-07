@@ -17,34 +17,38 @@ The deliverable is an HTML page that plays a fixed-aspect animation (16:9 or 9:1
 
 Animations are a lot of code: build a reusable component per visual element and per section, and expect to iterate on timing.
 
-## Engine: the animations-v3 starter
+## Engine: timeline.js
 
-For any piece whose main content is the animation, start from the continuous-composition engine. Skip it only for a small animated accent inside a non-animation design, or when the user asks you not to use it.
+For any piece whose main content is the animation, build on `timeline.js`, the timeline engine that ships with the skill. Skip it only for a small animated accent inside a non-animation design, or when the user asks you not to use it.
 
 ```bash
-cp starter-components/animations-v3.jsx <project>/animations-v3.jsx
+cp <skill>/components/timeline.js <project>/timeline.js
 ```
 
-Read its usage block before writing anything. Load it after React and Babel (`references/authoring/react-babel.md`) by pasting its contents into an inline `<script type="text/babel">` ahead of the piece's own script: Babel standalone fetches `src` files with XHR, which Chrome refuses on `file://`. (A `src` reference works only when the page is served, e.g. `python3 -m http.server`.) Do not load an older animations engine next to it: they define the same window globals and the last one loaded wins. A project already built on an older engine stays on it.
+`<skill>` is this skill's own folder. Read `components/timeline.md` before writing anything. It is plain JavaScript: load it with an ordinary `<script src="timeline.js">`, no React, no Babel, no build step, and it works when the page is opened from disk. Do not load a second animation engine next to it. A project already built on another engine stays on it.
 
-What it gives you: `<CompositionStage>`, `useComposition()` returning `{T, CUES, ...}`, `<Shot>`, `<Captions>`, an `Easing` set, and `interpolate()` / `animate()` / `clamp()`. The whole piece is a single element tree rendered from one authored clock, so elements carry across section boundaries by plain interpolation; nothing mounts or unmounts when a section changes.
+What it gives you: `Timeline.create({ stage, width, height, fps, scenes, render, captions })`, which owns one authored clock `t` in seconds, scales the stage to the window, and adds a transport bar (play/pause, scrubber, time, current scene, speed, loop, captions toggle) with keyboard control. Inside `render(t, api)` you get pure helpers of `t`: `api.tween(a, b, from, to, ease)`, `api.keys([...])`, `api.progress`, `api.between`, `api.local(sceneId)`, `api.random(seed)`, and the `Timeline.Ease` set (cubic, back, expo, springs, `bezier()`, `steps()`). Simple pieces can skip `render` and use markup: `data-tween="opacity 0 1 intro intro+0.8 outCubic"` and `data-at` / `data-until` on elements inside the stage. Every element stays mounted for the whole piece, so it carries across scene boundaries by plain interpolation.
 
-Follow the authoring contract in the usage block: the scene list and playback mode are JSON string literals in a plain inline `<script>` of the main HTML file (not a Babel script, not a separate `.jsx`), each scene with `name`, `dur` and a one-sentence `desc`, passed unchanged into `<CompositionStage>`, which wraps one component: the entire piece. The engine derives the cue table from that list, so the list is the only place structure is defined.
+The page shell: one `<div id="stage">` holding every element, positioned absolutely in design pixels and given its own `background` and `color`; then `timeline.js`; then one plain inline `<script>` that calls `Timeline.create`. The scene list lives in that call, each scene as `{ id, dur, desc }` with a one-sentence `desc` (the engine ignores it; it is the outline for you and the user). Times anywhere, markup included, are expressions over that list: `build`, `build.end`, `build+0.4`. So the list is the only place structure is defined.
 
 ### Cue-first discipline
 
-1. Write the scene list first; it is the outline. Drive every motion from `T` and `CUES.<Section>` (authored seconds). Never from your own clock or wall time.
-2. Splitting each section into its own component is fine, yet all of them stay rendered for the whole piece, positioned in time by their cues. No conditional mounting per section. An element that crosses a boundary is just a tween whose start and end sit on either side of the cue, for example `animate({from: 0, to: 1, start: CUES.Build - 0.4, end: CUES.Build + 0.6})(T)`.
-3. Define exactly three motion helpers at the top (say `MOTION = {enter, draw, pop}`, each wrapping an `Easing` curve) and use no other easing or transform. One caption element, at most one caption visible at a time (`<Captions>` does this).
-4. Render visible state from `T` only. Anything painted from `useEffect` or a private `requestAnimationFrame` lags a seek and shows up stale in rendered frames.
-5. Hard cuts are content: wrap a shot in `<Shot from={CUES.X} to={CUES.Y}>`. Children stay mounted (images and video stay decoded) and are hidden outside the window.
+1. Write the scene list first; it is the outline. Drive every motion from `t` through scene expressions (`'build'`, `'build+0.6'`). Never from your own clock, wall time or `Math.random` (use `api.random(seed)`).
+2. Splitting the drawing code per section is fine, yet every element stays in the stage for the whole piece, positioned in time by its cues. No adding or removing elements per section. An element that crosses a boundary is just a tween whose start and end sit on either side of the cue, for example `api.tween('build-0.4', 'build+0.6', 0, 1)`.
+3. Define exactly three motion helpers at the top (say `MOTION = { enter: 'outCubic', draw: 'inOutCubic', pop: 'outBack' }`, each naming a `Timeline.Ease` curve) and use no other easing or transform. One caption element, at most one caption visible at a time: pass `captions` to `Timeline.create` and style `.tl-caption`.
+4. Render visible state from `t` only, inside `render` or through `data-tween`. Anything painted from a private timer or `requestAnimationFrame` lags a seek and shows up stale in rendered frames.
+5. Hard cuts are content: give a shot `data-at="x" data-until="y"` (or `api.between('x', 'y')` in `render`). Hidden elements use `visibility`, so images and video stay decoded.
 6. A looping piece shows its last frame right before its first: make those two frames match.
 
-Section durations are the knobs for retiming. When a section is lengthened or shortened, choreography keyed to `T` and `CUES` stretches with it instead of being cut off.
+Section durations are the knobs for retiming. When a section is lengthened or shortened, choreography keyed to scene expressions stretches with it instead of being cut off.
 
-### Without the starter
+`?t=build+1` opens the page paused at that time, `?clean` hides the transport bar, and under `prefers-reduced-motion` the page shows a still poster frame. The playhead is saved to `localStorage`, so a reload resumes where it was.
 
-If `starter-components/` is absent (it is local-only) or the user declines it, hand-roll the same model: one `render(t)` function that sets every element's state from `t`, a scene table with cumulative cue times, a `requestAnimationFrame` loop that only advances `t` while playing, and a transport bar (play/pause, scrubber, time readout). Expose `window.seek(t)` (pause, then render `t` synchronously) and `window.DURATION` so the renderer below can drive it. Patterns: `references/authoring/animations.md`; library-grade timelines in `references/skills/gsap-timeline/SKILL.md` and `references/skills/gsap-core/SKILL.md`; React-composed video in `references/skills/remotion/SKILL.md`.
+For the frame export below, the engine defines `window.seek(t)`, `window.DURATION` and `window.__timeline` (whose `seek` returns a promise that resolves after the frame has painted), and the stage is `#stage`. The recipe works with it unchanged (verified: 180 frames at 1920×1080 → H.264 MP4).
+
+### Hand-rolled alternative
+
+When the user declines the engine, hand-roll the same model: one `render(t)` function that sets every element's state from `t`, a scene table with cumulative cue times, a `requestAnimationFrame` loop that only advances `t` while playing, and a transport bar (play/pause, scrubber, time readout). Expose `window.seek(t)` (pause, then render `t` synchronously) and `window.DURATION` so the renderer below can drive it. Patterns: `references/authoring/animations.md`; library-grade timelines in `references/skills/gsap-timeline/SKILL.md` and `references/skills/gsap-core/SKILL.md`; React-composed video in `references/skills/remotion/SKILL.md`.
 
 ```js
 const SCENES = [{ name: 'Open', dur: 3 }, { name: 'Build', dur: 5 }, { name: 'Close', dur: 2 }];
@@ -76,7 +80,7 @@ w, h = im[0].size; c = 4; s = Image.new('RGB', (w*c, h*((len(im)+c-1)//c)), 'whi
 " filmstrip/ /abs/path/sheet.png
 ```
 
-The stage draws inside `<svg><foreignObject>`. Capture tools that re-serialise the DOM (html-to-image and similar) may return it blank or black; a real paint capture (the CDP screenshot below, or `google-chrome --screenshot`) is reliable. General headless rules: `references/craft/headless-rendering.md`.
+Capture with a real paint (the CDP screenshot below, or `google-chrome --screenshot`). Tools that re-serialise the DOM (html-to-image and similar) miss transforms, filters, video and canvas content, and can return a blank frame. General headless rules: `references/craft/headless-rendering.md`.
 
 ## Exporting a video
 
@@ -85,17 +89,20 @@ Render frames with headless Chrome over the DevTools protocol (Node 22, no npm p
 ```js
 // render-frames.mjs <page.html> <outDir> <seconds> [fps=30] [selector=#stage] [outWidth]
 // env SEEK: JS run per frame with `t` (seconds) in scope; default "window.seek(t)".
-// env WAIT: ms to let Babel, fonts and fetched data settle after load; default 2000.
+// env WAIT: ms to let scripts, fonts and fetched data settle after load; default 2000.
 import { spawn } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 
 const [page, out, secs, fps = 30, sel = '#stage', outW] = process.argv.slice(2);
 const SEEK = process.env.SEEK ?? 'window.seek(t)';
 const PORT = 9333;
 mkdirSync(out, { recursive: true });
-const chrome = spawn('google-chrome', ['--headless=new', '--no-sandbox', '--hide-scrollbars',
-  '--enable-unsafe-swiftshader', `--remote-debugging-port=${PORT}`, '--window-size=2200,1400', 'about:blank'],
+// Fresh profile per run: components keep state in localStorage (playhead, tweaks), which must not leak between exports.
+const profile = mkdtempSync(join(tmpdir(), 'frames-'));
+const chrome = spawn('google-chrome', ['--headless=new', '--no-sandbox', '--hide-scrollbars', `--user-data-dir=${profile}`,
+  '--enable-unsafe-swiftshader', '--use-angle=swiftshader', `--remote-debugging-port=${PORT}`, '--window-size=2200,1400', 'about:blank'],
   { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -138,14 +145,15 @@ for (let f = 0; f < total; f++) {
 console.log(`${total} frames -> ${out}`);
 ws.close();
 chrome.kill();
+await sleep(300); rmSync(profile, { recursive: true, force: true });
 ```
 
 ```bash
-node render-frames.mjs Piece.html frames 12 30 '#stage' 1920     # hand-rolled page
+node render-frames.mjs Piece.html frames 12 30 '#stage' 1920
 ffmpeg -framerate 30 -i frames/f%05d.png -c:v libx264 -pix_fmt yuv420p -crf 18 Piece.mp4
 ```
 
-- With the starter, the selector is the stage's `<svg>` and `SEEK` dispatches the stage's seek event on it, with the event name and `detail` shape taken from the usage block; pass `sync: true` so the frame is committed before the capture. Pass the total of the scene durations as `<seconds>`.
+- With `timeline.js` the defaults are right: selector `#stage`, `SEEK` = `window.seek(t)`, `<seconds>` = the total of the scene durations (`window.DURATION`). To wait for each painted frame explicitly, run with `SEEK='return window.__timeline.seek(t)'`. The transport bar sits outside `#stage` (the stage is letterboxed above it), so it never appears in the frames and needs no `?clean`.
 - For the filmstrip, run the same script with a `SEEK` that maps the frame index onto your list of boundary times, or simply render at a low fps.
 - `outWidth` sets the output resolution (1920 for 1080p 16:9, 1080 for 9:16). Even pixel dimensions are required by `yuv420p`.
 - Embedded `<video>` with audio: frames carry no sound. Mux the audio track in with ffmpeg afterwards (`-i frames... -i audio.m4a -shortest`), trimmed to the same in and out points the page uses.

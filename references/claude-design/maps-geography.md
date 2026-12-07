@@ -8,11 +8,11 @@ Build the map page as plain HTML with ordinary `<script>` tags in `<head>`. For 
 
 ## Static and exported maps: d3-geo + TopoJSON
 
-For decks, documents, posters, social graphics and animations (anything static or exported), render TopoJSON with d3-geo.
+Static and exported work (decks, documents, posters, social graphics, animation frames) gets a d3-geo rendering of TopoJSON.
 
-- Data: `https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json` (Natural Earth, public domain). The URL is pinned to a version; use it exactly.
-- Convert with `topojson.feature(topology, topology.objects.countries)`; internal borders with `topojson.mesh(topology, topology.objects.countries, (a, b) => a !== b)`.
-- Draw with `d3.geoPath()` under a projection that suits the job: `d3.geoNaturalEarth1()` for the whole world, `d3.geoMercator().fitSize([w, h], feature)` to zoom to a region. d3-geo is part of the d3 bundle.
+- Data: `https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json` (Natural Earth, public domain). Keep this version-pinned URL as written.
+- Turn the topology into GeoJSON features with `topojson.feature(topology, topology.objects.countries)`; internal borders with `topojson.mesh(topology, topology.objects.countries, (a, b) => a !== b)`.
+- Draw with `d3.geoPath()` and pick the projection by extent: a world view uses `d3.geoNaturalEarth1()`; a single region uses `d3.geoMercator().fitSize([w, h], feature)`. d3-geo is part of the d3 bundle.
 
 Load the libraries only through these pinned tags with integrity hashes. They fail closed if the file is altered; any other CDN script would load unchecked, so change no version, URL or hash, and add nothing else from a CDN.
 

@@ -6,7 +6,7 @@
 
 The page is plain HTML with ordinary `<script>` tags: an import map in `<head>`, a viewer, and one module script that builds the model.
 
-Load three.js only through this pinned import map, in `<head>`, before any module script. Keep the versions, URLs and hashes exactly as written, load no second copy of three.js, and import no addon beyond these three: the map is a closed set on purpose, so anything else fails to resolve instead of loading unchecked.
+Put this import map in `<head>` ahead of every `<script type="module">`, and load three.js through nothing else. Keep the versions, URLs and hashes exactly as written, load no second copy of three.js, and import no addon beyond these three: the map is a closed set on purpose, so anything else fails to resolve instead of loading unchecked.
 
 ```html
 <script type="importmap">
@@ -28,17 +28,17 @@ Load three.js only through this pinned import map, in `<head>`, before any modul
 </script>
 ```
 
-### With the three-d-stage starter
+### With `<three-d-stage>`
 
 ```bash
-cp starter-components/three-d-stage.js <project>/three-d-stage.js
+cp <skill>/components/three-d-stage.js <project>/three-d-stage.js
 ```
 
-It is the whole viewer: renderer, studio lighting, ground shadow, orbit controls, auto-framed camera, resize handling, and a download toolbar offering OBJ + MTL and GLB. Read its usage block and follow its page skeleton; you write only the module that builds the model and hands it over (`const { THREE } = await stage.ready; ... stage.setObject(group)`). Attributes: `name` (export file basename), `background`, `autorotate`. The stage has no environment map, so high metalness renders near-black: keep metalness around 0.3–0.4 and carry the metal look with a brighter base colour, or adjust the lights in the copied file.
+`<skill>` is this skill's own folder; the API is in `components/three-d-stage.md`. The stage supplies everything around the model: renderer, studio lighting, ground shadow, orbit controls, auto-framed camera, resize handling, and a toolbar with Reset view, OBJ + MTL and GLB. It imports three.js through the import map above, so the map must come first. Load it with a classic `<script src="three-d-stage.js">`, then write only the module that builds the model and hands it over (`const { THREE } = await stage.ready; ... stage.setObject(group)`). Attributes: `name` (export file basename), `background` (a colour or `transparent`), `autorotate` (a number sets the speed), `toolbar="none"`. The element defaults to the full window height; size it with ordinary CSS. It names unnamed or duplicate materials uniquely in the export and writes an MTL with real colours. The stage has no environment map, so high metalness renders near-black: keep metalness around 0.3–0.4 and carry the metal look with a brighter base colour.
 
-### Without the starter
+### Hand-rolled viewer
 
-`starter-components/` is local-only. When it is missing, write the viewer yourself with the same import map (sketch; adjust lights and framing to the object):
+When you need lighting or controls the stage doesn't offer, write the viewer yourself with the same import map (sketch; adjust lights and framing to the object):
 
 ```js
 import * as THREE from 'three';
