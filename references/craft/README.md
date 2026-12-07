@@ -109,7 +109,9 @@ Tailwind hex values.
 
 Preserved across re-vendors by `scripts/vendor.ts`:
 
-- `headless-rendering.md` — the Chromium render-then-crop pipeline for fixed-pixel PNGs.
+- `headless-rendering.md` — the Chromium render-then-crop pipeline for fixed-pixel PNGs, and the width sweep (`scripts/render-widths.sh`) with the responsive traps to check.
+- `app-ui-feel.md` — smells that make app and game UI read as web or machine-made (dot separators, glyph deltas, icons on text buttons, web hover physics, flat fills) and menu motion.
+- `depth-and-layering.md` — the layering recipe for "it feels flat": backdrop, frost, highlights, two-part shadows, lit primary, recessed wells, grain; cool neutrals and default rounding.
 - `taste-dials.md` — the Design Read (brief inference) + the three dials
   (`DESIGN_VARIANCE` / `MOTION_INTENSITY` / `VISUAL_DENSITY`). Adapted from
   Leonxlnx/taste-skill (MIT).

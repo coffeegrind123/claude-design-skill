@@ -70,6 +70,7 @@ const SKILLS_PRESERVE = ['image-to-code', 'imagegen-frontend']
 const CRAFT_PRESERVE = [
   'headless-rendering.md',
   'taste-dials.md', 'redesign-audit.md', 'output-completeness.md', 'anti-ai-slop-taste.md',
+  'depth-and-layering.md', 'app-ui-feel.md',
 ]
 
 // Curated design-systems subset. kami and atelier-zero are linked from design-templates.
@@ -415,7 +416,12 @@ if (existsSync(craftReadme)) {
     '',
     'Preserved across re-vendors by `scripts/vendor.ts`:',
     '',
-    '- `headless-rendering.md` — the Chromium render-then-crop pipeline for fixed-pixel PNGs.',
+    '- `headless-rendering.md` — the Chromium render-then-crop pipeline for fixed-pixel PNGs, and the',
+    '  width sweep (`scripts/render-widths.sh`) with the responsive traps to check.',
+    '- `depth-and-layering.md` — the layering recipe for "it feels flat": backdrop, frost, highlights,',
+    '  two-part shadows, lit primary, recessed wells, grain; cool neutrals and default rounding.',
+    '- `app-ui-feel.md` — smells that make app and game UI read as web or machine-made (dot separators,',
+    '  glyph deltas, icons on text buttons, web hover physics, flat fills) and menu motion.',
     '- `taste-dials.md` — the Design Read (brief inference) + the three dials',
     '  (`DESIGN_VARIANCE` / `MOTION_INTENSITY` / `VISUAL_DENSITY`). Adapted from',
     '  Leonxlnx/taste-skill (MIT).',
