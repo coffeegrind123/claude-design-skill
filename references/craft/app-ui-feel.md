@@ -51,6 +51,40 @@ users notice it even when they can't name it.
   once per page load. Cap the stagger at about 12 items.
 - **Reduced motion:** all of it off under `prefers-reduced-motion: reduce`.
 
+## Carousels (rows of tiles that scroll sideways)
+
+A row of tiles that holds more than fits must say so in the row itself. Small
+arrows in the row's header are easy to miss.
+
+- **Show only when needed.** A row that fits shows no carousel furniture at all.
+- **Peek:** size the tiles so about a third of the next one shows at the edge.
+- **Edge dim, not erase:** mask the edge with more content to about 60% over
+  ~48px. A fade to transparent hides the peeking tile, which is the cue.
+- **Arrows on the row's edges:** large (about 48px) round buttons centred
+  vertically over the tiles, only toward the side with more. Give them the
+  primary accent when they sit over imagery; a neutral glass button disappears
+  into the art. Hide them on touch screens (`pointer: coarse`), which swipe.
+- **Page segments** under the row (the current one longer and accent), clickable.
+- **Mouse drag** scrolls the row. The click that ends a drag must not open the
+  tile under the pointer: stamp the time the drag ended and ignore clicks
+  within ~300ms. A one-shot "eat the next click" listener can stay armed and
+  swallow the user's next real click.
+- **One init, callable again.** Re-measure (peek, arrows, segments) when the
+  row moves to another column, changes width, or was set up while hidden;
+  don't add listeners a second time.
+- **Two-row slides** ("two on top, two below") in a column-flow grid: place each
+  tile explicitly (`grid-area: row / column`). Reordering the list can't leave a
+  hole under a top tile, so a short last slide scrambles.
+
+## The primary action on a long form or setup screen
+
+A full-width bar floating at the bottom, in the same tone as the panels, reads
+as one more panel and gets missed. In games the start action is either a large
+accent button anchored to a corner of the screen (not inside a panel), or the
+last item of a summary of the choices (mode, map, rules: each with its value),
+kept in view beside the settings. When the summary can't stay in view (narrow
+screens), fall back to the anchored button.
+
 ## Checklist
 
 | Check | Pass | Red flag |
@@ -59,3 +93,5 @@ users notice it even when they can't name it.
 | Separators | Facts separated by layout (gap, chips, glyphs) | `a · b · c` meta lines, ▲/▼ trend glyphs |
 | Depth | Surfaces layered: highlight, shadow, frost over a backdrop (`depth-and-layering.md`) | One flat fill with a hairline border on everything |
 | Motion fit | Hover and press feel native to the medium | Rows sliding, cards floating up, 400ms easing in a menu |
+| Carousels | Peek, edge arrows toward more content, page segments; nothing when the row fits | Arrows in the header only, a fade to transparent, furniture on rows that fit |
+| Primary action | Accent button anchored to a corner, or the end of a summary kept in view | A full-width floating bar in the panels' tone |

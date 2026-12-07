@@ -110,6 +110,16 @@ In `DESIGN.md`:
 - **Pills on art next to plain text on art.** One treatment for labels over images.
 - **Thumbnails with the container's radius.** A 12px thumbnail inside a 12px row with 8px padding
   looks wrong; it wants about 6px (12 − 8, minimum 6).
+- **Duplicate ids.** A new element reused an id the page already had (a table
+  body), so the script wired the wrong element. The sweep lists duplicate ids.
+- **`position: static` on a box with absolutely positioned art.** Turning off
+  `sticky` with `static` releases the children, and the art covers the nearest
+  positioned ancestor (a whole panel). Use `position: relative`.
+- **`100vw` in a fixed element's offset.** It includes the scrollbar while the
+  centred content doesn't, so a dock "on the content edge" lands half a
+  scrollbar off. Use `100%` (a fixed element's containing block excludes it).
+- **A column-filled grid used for row-by-row reading.** It can't leave a hole
+  under a top cell, so short groups come out scrambled. Place cells explicitly.
 - **Control heights off by a few pixels** (36 next to 34, 41 next to 44, a 34px select beside
   40px ones). Same role, same height.
 

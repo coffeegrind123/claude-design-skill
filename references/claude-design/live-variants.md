@@ -54,6 +54,13 @@ palettes, then layouts, one request at a time. Build all three from the start.
   the art treatment, M the 3 layouts."
 - Ask only what the keys can't answer (scope, content, constraints). Don't ask
   the user to pick a font from a list of names.
+- **"Implement all"** means every option you described goes on the key, the
+  ones you didn't recommend included. **"Combine these two"** means a new
+  option that takes the best part of each, placed first on the key so it shows
+  on load; keep the originals cycling for comparison.
+- An axis can live on one screen (a layout choice for one tab). Several axes
+  can be open at once; keep a table of them (key, screen, options, default) in
+  the handoff so the next session can close them.
 
 ## Freeze it
 

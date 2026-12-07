@@ -22,6 +22,7 @@
 //                                container's radius minus the inset (minimum 6px)
 //   ART AT THE TOP OF CARDS      edge-to-edge vs inset when both occur
 //   LABELS ON ART                pill vs plain text over images when both occur
+//   DUPLICATE IDS                an id used by more than one element in a page
 // Findings are prompts to look, never verdicts: a role may differ on purpose.
 
 import { spawn } from 'node:child_process';
@@ -72,7 +73,10 @@ const MEASURE = String(function measure() {
   const surface = cs => {
     return alpha(cs.backgroundColor) > 0.05 || cs.backgroundImage !== 'none' || px(cs.borderTopWidth) > 0 || cs.boxShadow !== 'none' || (cs.backdropFilter && cs.backdropFilter !== 'none');
   };
-  const out = { text: [], controls: [], boxes: [], corners: [], art: [], labels: [] };
+  const out = { text: [], controls: [], boxes: [], corners: [], art: [], labels: [], dupIds: [] };
+  const seenIds = {};
+  document.querySelectorAll('[id]').forEach(el => { seenIds[el.id] = (seenIds[el.id] || 0) + 1; });
+  out.dupIds = Object.keys(seenIds).filter(k => seenIds[k] > 1).map(k => ({ id: k, n: seenIds[k] }));
   const all = [...document.querySelectorAll('body *')].filter(el => !/^(SCRIPT|STYLE|OPTION|svg|path)$/i.test(el.tagName));
   const CONTROL = 'button,a.btn,.btn,input:not([type=hidden]):not([type=checkbox]):not([type=radio]),select,textarea,[role=tab],[role=button]';
 
@@ -264,7 +268,7 @@ function snaps(values, tol, unit, what) {
   return out.sort();
 }
 
-const rows = { text: [], controls: [], boxes: [], corners: [], art: [], labels: [] };
+const rows = { text: [], controls: [], boxes: [], corners: [], art: [], labels: [], dupIds: [] };
 const cdp = await launch();
 try {
   for (const f of opt.files) {
@@ -290,6 +294,7 @@ const find = {
   corners: [...new Set(rows.corners.map(r => `${r.row.key} r${r.row.radius} in ${r.row.container} r${r.row.containerRadius}, inset ${r.row.inset}px: want ${r.row.want}  (${r.file})`))],
   art: [],
   labels: [],
+  dupIds: [...new Set(rows.dupIds.map(r => `#${r.row.id} ×${r.row.n}  (${r.file})`))],
 };
 for (const [kind, field] of [['art', 'art'], ['labels', 'labels']]) {
   const modes = new Map();
@@ -323,3 +328,4 @@ section('FRACTIONAL SIZES', find.fractional, 'em / % maths: set a whole-pixel si
 section('CORNERS THAT DON\'T NEST', find.corners, 'inner radius = outer minus inset, min 6');
 section('ART AT THE TOP OF CARDS', find.art, 'edge to edge and inset both used');
 section('LABELS ON ART', find.labels, 'pill and plain both used');
+section('DUPLICATE IDS', find.dupIds, 'one id on several elements: scripts find the first');

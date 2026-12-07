@@ -118,9 +118,14 @@ When a design decision depends on genre convention ("do shooter menus put icons
 on buttons?", "where does the play button go?", "do lobbies show the party on
 the left?"), check it instead of guessing:
 
-1. Pull a spread of 12–24 screens of that screen type in the genre:
-   `index.php?scrn=<typeID>&tag=<genreID>&set=1` (main menu = `scrn=2`,
-   shooter = `tag=1`), scroll, extract, then pick at most two screens per game.
+1. Pull a spread of 12–24 screens of that screen type from the genre's most
+   popular games first. The cross-game grid (`index.php?scrn=<typeID>&tag=<genreID>&set=1`,
+   main menu = `scrn=2`, shooter = `tag=1`) is alphabetical, so its first
+   pages are A–C titles; start from the popular games' own pages instead
+   (`gameData.php?id=N`, filtered to the screen type) and use the grid only to
+   widen the spread. Pick at most two or three screens per game. When the user
+   names a franchise to focus on, take every catalogued title
+   of it.
 2. Compose them into contact sheets (6 per sheet, 760×428 each) with Pillow and
    `Read` the sheets, not each image. Label each tile with its game.
 3. State the finding as counts and examples ("text menu items carry no icons

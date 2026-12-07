@@ -39,6 +39,13 @@ you don't have.
 - **Never publish local work as an Artifact on claude.ai.** The deliverable
   is the file on disk. Don't call the `Artifact` tool or any hosting flow
   for a design; if the user wants a hosted link, they ask for it.
+- **Grep a class or id name before you use it.** A new modifier that matches
+  an existing local class (`.md`, `.fill`) or a duplicate id silently restyles
+  or rewires something else. Search the stylesheets and the page first.
+- **Counts, links and lists in a mock come from the real code or the brief.**
+  An invented "Show all 412 maps" or a list that ignores the product's own
+  rules (which items a mode may hold) has to be redone once someone asks how
+  it works. Read the code that decides it and port the rules into the mock.
 - **The user can't see what you `Read`.** To show work: give the
   absolute path, render it to PNG (`references/craft/headless-rendering.md`)
   and `Read` the PNG so it appears in the conversation. If you can't
