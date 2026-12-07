@@ -297,3 +297,11 @@ Before the final render, remove every debug aid:
   intended background.
 
 Re-render, re-verify with a region crop, then hand the file to the user.
+
+## Full-page captures with remote images
+
+A full-page screenshot of a page that lazy-loads dozens of remote images can
+wedge the browser (the capture scrolls, every image starts loading, the
+protocol stops answering). Take viewport screenshots while scrolling with
+`window.scrollTo`, or render with headless Chrome's `--screenshot` and a
+fixed tall window instead.
