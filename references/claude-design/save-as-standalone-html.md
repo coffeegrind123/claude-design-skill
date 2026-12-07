@@ -32,7 +32,7 @@ Then read the URL from the map the inliner injects, keeping the original path as
 
 `window.__assets[id]` holds a `data:` URI. A `fetch()` of a data URI works, so JSON loaded with `fetch(window.__assets?.data ?? './data.json')` keeps working. Be thorough: one missed reference is one broken image in the export.
 
-ES-module graphs (an import map, as in `references/claude-design/3d-object.md`) are not inlined by this script: a module fetched from a CDN imports its siblings by relative path. To make such a page offline, bundle the module entry first (`npx esbuild entry.js --bundle --format=esm --outfile=bundle.js`, with the CDN modules downloaded locally), then load the bundle as one `<script type="module" src>`.
+ES modules and import maps are handled (as in `references/claude-design/3d-object.md`). The script follows every static `import`/`export … from` and literal `import()` from the page's module scripts and import map, checks each file against the map's `integrity` hashes (a mismatch fails the run), rewrites each specifier to an opaque `https://standalone.invalid/mN.js` key, and writes one import map from those keys to `data:` copies. Relative imports inside libraries (three.js's `three.module.js` → `./three.core.js`) keep working, and no local file path reaches the output. Not covered: `import()` with a computed specifier, import-map `scopes` (flatten them into `imports`), workers, and WebAssembly fetched at runtime; the script lists any it meets. Verified offline (all DNS blocked) on a three.js page with a pinned import map, an inline module and a local two-file module chain.
 
 ## 3. Run the inliner
 
@@ -115,9 +115,68 @@ const deps = [...html.matchAll(/<meta\b[^>]*name=["']inline-asset["'][^>]*>/gi)]
 const res = Object.fromEntries(await Promise.all(deps.map(async ([k, u]) => [k, await dataUri(u, base)])));
 html = html.replace(/<head\b[^>]*>/i, h => `${h}<script>window.__assets=${JSON.stringify(res)};</script>`);
 
+// ES modules + import maps: crawl the module graph, verify pinned integrity, rewrite every specifier
+// to an absolute URL, and emit one import map from those URLs to data: copies. Relative imports inside
+// libraries (three.module.js -> ./three.core.js) keep working because their absolute URLs are mapped.
+const imTag = html.match(/<script\b[^>]*type=["']importmap["'][^>]*>([\s\S]*?)<\/script>/i);
+const im = imTag ? JSON.parse(imTag[1]) : { imports: {} };
+if (im.scopes) missing.push('importmap "scopes" (not supported; flatten into "imports")');
+const mapped = Object.entries(im.imports ?? {}).map(([k, v]) => [k, new URL(v, base).href])
+  .sort((x, y) => y[0].length - x[0].length);
+const integrity = Object.fromEntries(Object.entries(im.integrity ?? {}).map(([k, v]) => [new URL(k, base).href, v]));
+const resolveSpec = (spec, parent) => {
+  for (const [k, v] of mapped) {
+    if (spec === k) return v;
+    if (k.endsWith('/') && spec.startsWith(k)) return v + spec.slice(k.length);
+  }
+  return /^(\.{0,2}\/|[a-z][a-z0-9+.-]*:)/i.test(spec) ? new URL(spec, parent).href : null;
+};
+const SPEC = /(\bimport\s*(?:[\w$*{}\s,]+?\s*from\s*)?|\bexport\s*(?:\*(?:\s+as\s+[\w$]+)?|\{[^}]*\})\s*from\s*|\bimport\s*\(\s*)(['"])([^'"\n]+)\2/g;
+const graph = new Map();                                       // absolute URL -> rewritten source
+const ids = new Map();          // absolute URL -> opaque key, so local file paths never reach the output
+const key = url => ids.get(url) ?? (ids.set(url, `https://standalone.invalid/m${ids.size}.js`), ids.get(url));
+const rewrite = (src, parent, todo) => src.replace(SPEC, (m, head, q, spec) => {
+  const abs = resolveSpec(spec, parent);
+  if (!abs) { missing.push(`bare import "${spec}" in ${parent} (no importmap entry)`); return m; }
+  todo.push(abs); return `${head}${q}${key(abs)}${q}`;
+});
+const { createHash } = await import('node:crypto');
+async function crawl(urls) {
+  for (const url of urls) {
+    if (graph.has(url)) continue;
+    graph.set(url, null);
+    const r = await load(url);
+    if (!r) continue;
+    const want = integrity[url];
+    if (want) {
+      const [alg, hash] = want.split('-');
+      const got = createHash(alg).update(r.buf).digest('base64');
+      if (got !== hash) { missing.push(`${url} (integrity mismatch: ${alg}-${got})`); continue; }
+    }
+    const next = [];
+    graph.set(url, rewrite(r.buf.toString(), url, next));
+    await crawl(next);
+  }
+}
+const entries = [];
+html = await replaceAsync(html, /<script\b([^>]*)type=["']module["']([^>]*)>([\s\S]*?)<\/script>/gi, async (tag, a, b, body) => {
+  const src = (a + b).match(/\bsrc=["']([^"']+)["']/i)?.[1];
+  if (src && skip(src)) return tag;
+  if (src) { const abs = new URL(src, base).href; entries.push(abs); return `<script type="module">import ${JSON.stringify(key(abs))};</script>`; }
+  const next = []; const out = rewrite(body, base, next); entries.push(...next);
+  return `<script type="module">${out.replace(/<\/script/gi, '<\\/script')}</script>`;
+});
+await crawl(entries);
+if (graph.size) {
+  const imports = {};
+  for (const [url, src] of graph) if (src != null) imports[key(url)] = `data:text/javascript;base64,${Buffer.from(src).toString('base64')}`;
+  const tag = `<script type="importmap">${JSON.stringify({ imports })}</script>`;
+  html = imTag ? html.replace(imTag[0], tag) : html.replace(/<head\b[^>]*>/i, h => h + tag);
+}
+
 // <script src> -> inline body, last so later regexes never scan library code (keeps type=, drops integrity/crossorigin)
 html = await replaceAsync(html, /<script\b([^>]*)\bsrc=["']([^"']+)["']([^>]*)><\/script>/gi, async (tag, a, src, b) => {
-  if (skip(src)) return tag;
+  if (skip(src) || /type=["']module/i.test(a + b)) return tag;
   const r = await load(new URL(src, base).href);
   if (!r) return tag;
   const attrs = (a + b).replace(/\s(integrity|crossorigin)=["'][^"']*["']/gi, '');
