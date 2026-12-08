@@ -189,6 +189,77 @@ last item of a summary of the choices (mode, map, rules: each with its value),
 kept in view beside the settings. When the summary can't stay in view (narrow
 screens), fall back to the anchored button.
 
+## Selection uses one treatment
+
+- **On/off filters are checkboxes with a label** ("Hide full", "Hide empty"):
+  server browsers draw them as a quiet box and text, the accent only in the
+  tick. A lit pill for each checked filter is the only accent-coloured
+  selection on the page and reads as a row of primary buttons.
+- **Look at the job before restyling a kind.** One chip class often does
+  several jobs (on/off filters, multi-select tags, single-select tiers, preset
+  actions); a checkbox suits only the first. Mark the job (`data-toggle`) and
+  style by it.
+- **Selected items share one look**: a pressed segment, a pressed chip and a
+  picked row use the same raised neutral fill, at the same height as their
+  neighbours.
+
+## Alignment beside tabs
+
+- **A side panel next to a tabbed column starts level with the content**, not
+  with the tab row: the panel's top edge lines up with the first card under the
+  tabs. Anything that lives in the tab row's height on the panel's side (a
+  balance, a count) sits in that row, its edge on the page edge.
+
+## Wide rows of data
+
+- **Columns size to their content, not to equal fractions.** A history row
+  stretched across a wide panel on `repeat(n, 1fr)` scatters the score, the
+  stats and the change hundreds of pixels apart and strands the picture at the
+  far end from its name. Cap the row's width, size the columns to content, and
+  keep a row's picture next to the text it illustrates (or make it the row's
+  background).
+
+## Charts that say how to read them
+
+- **Lead with the takeaway in words**: "Played on 42 of the last 91 days, 55h
+  in all", "Most often on Sundays, 21:00 to 22:00". A chart without that
+  sentence makes the reader decode it first.
+- **Units everywhere**: on each value, or in a legend that names real ranges
+  ("under 30 min", "1 to 2 h"). A "Less … More" legend explains nothing.
+- **Label the axes and the dates**: weekday and month labels on a calendar,
+  hours on a time-of-day axis, a week's date under each column.
+- **Time played reads best as bars with the value written on them** (time per
+  mode, per day, per hero in game career screens); heatmaps of days or hours
+  are rare there and need hovering to read. Mark the largest bar in ink.
+
+## A label marks the exception
+
+- On a grid of cards (a library, a list of downloads), label only what needs
+  attention: downloading, failed, partly usable. A label on every card for the
+  normal state is noise. Put a top shade behind a label set on a picture.
+
+## Tables give way before the main action
+
+- **A narrow screen drops columns, it does not scroll the main action away.**
+  Decide the order columns leave in (tags and year first, then rating), and
+  keep the name and the action group to the end.
+- **The action group is one right-aligned, no-wrap cluster** (favourite, the
+  secondary action, the primary one), so the primary button sits at the same
+  x in every row and rows keep one height.
+- **A grid column holding a table must be allowed to shrink**:
+  `grid-template-columns:minmax(0,1fr)` and `min-width:0` on the children.
+  Otherwise the table's natural width widens the column and pushes the
+  filters and toolbars above it off screen; check it at tablet widths.
+
+## One look per mechanism
+
+- **One tick** for every checkbox, radio and confirmed mark: one drawn mark on
+  one solid fill. A duotone icon inside a filled control draws its 20% second
+  layer as a murky shape behind the tick, and an unticked box must be empty.
+- **One pager**: Prev, the range ("49–96 of 1,664"), Next, wherever a list
+  pages. Numbered page pills in a well, arrow-only pagers and a third style
+  elsewhere read as three products.
+
 ## Checklist
 
 | Check | Pass | Red flag |
@@ -198,6 +269,8 @@ screens), fall back to the anchored button.
 | Depth | Surfaces layered: highlight, shadow, frost over a backdrop (`depth-and-layering.md`) | One flat fill with a hairline border on everything |
 | Status | Coloured words; badges as art or text | Pills for every state, glyph medals |
 | Numbers | One open grid in a panel | A box around every number |
+| Selection | One raised neutral look for every selected item; on/off filters as checkboxes | Accent-filled chips beside grey segments |
+| Alignment | A side panel's top on the first card under the tabs | A side panel's top on the tab row |
 | Selection | A raised fill | A coloured strip on the selected item's edge |
 | Motion fit | Hover and press feel native to the medium | Rows sliding, cards floating up, 400ms easing in a menu |
 | Carousels | Peek, edge arrows toward more content, page segments; nothing when the row fits | Arrows in the header only, a fade to transparent, furniture on rows that fit |
@@ -206,3 +279,7 @@ screens), fall back to the anchored button.
 | Landing pages | One large tile, a wide one, singles; quiet row labels; each item once | Identical rows all the way down, ~30 accent marks per screen, the same item in three rows |
 | Nesting | One display heading; cards open under a label | A second display title under the page title; a card inside a panel |
 | Item hover | The card's border tints; the item render stays still | Item pictures that scale or tilt on hover |
+| Charts | A takeaway sentence, units, labelled axes; bars with values for time | A heatmap with "Less … More" and no dates |
+| Card labels | Only exceptions labelled, over a shade | The normal state on every card |
+| Narrow tables | Secondary columns drop; the action cluster stays at one x | The primary button scrolled off to the right |
+| Repeated mechanisms | One tick, one pager across screens | A drawn tick here, an icon tick there; three pager styles |
