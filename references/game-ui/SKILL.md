@@ -151,6 +151,23 @@ Findings that held across profile and career screens (140 screens): see
 of 24 games, stats split into sections from a left list in 8, challenges one
 period at a time with the reward in a block at the row's end in 12 of 14.
 
+Findings that held across competitive menus (54 screens, 14 popular games):
+the party and Play are one screen in 16 of 18 lobbies; only present members
+get a body, open places are small "+" (no game draws empty frames); a season
+pass is a horizontal track of numbered tiers (9 of 12) with checks and locks,
+never pills; global leaderboards pin your own row (3 of 4); match history rows
+start with the result as a coloured block and end with the map's art (4 of 4).
+Server browsers with on/off filters draw them as checkboxes (4 of 4).
+
+Further findings (FPS, MOBA and other competitive games, 150+ screens): every
+season-pass tier shows the reward's picture (15 of 15) and the picked reward is
+shown big (7); a match's page leads with the score as one line ("2 DEFEAT 7",
+6 of 6); patch notes are never colour-coded by kind (0 of 13) and news readers
+lead with art made for the post (11 of 13); stats pages chart time played as
+labelled bars with the value written on each, never as heatmaps (0 of 9);
+libraries of player-made content put "yours" and "browse" side by side as tabs
+(7) and show items as picture cards with a side panel for the picked one.
+
 ## Rules
 
 - **Lead with images.** This skill exists to put real UI screenshots in front of the agent/user. Download and `Read` them — don't just hand back URLs or describe from memory.
