@@ -51,6 +51,14 @@ you don't have.
   When the product has a read-only source (its own API, image mirror or data
   file), use it for real items, pictures and counts; page through it gently,
   label anything simulated ("Sample dates"), and leave crude real names out.
+- **Numbers shown together must agree, and every link must go somewhere.** A
+  live match page that says "round 14, 8 : 5" above a final 13 : 9 scoreboard,
+  or a footer link to a page that isn't built, reads as broken. Check each
+  surface's figures against each other, and wire each link to a real target, a
+  dialog, or a visible "not built yet" state.
+  The same figure on two screens (an owner's page and its public view, a
+  library and the picker that lists it) comes from one data source in the
+  mock, so they cannot drift apart.
 - **The user can't see what you `Read`.** To show work: give the
   absolute path, render it to PNG (`references/craft/headless-rendering.md`)
   and `Read` the PNG so it appears in the conversation. If you can't
